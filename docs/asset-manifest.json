@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "artistId": "blazehenshaw",
+  "source": {
+    "folderId": "1d0F8yhxzhvLvSI5mPXcSwNtCiWLntkQp",
+    "folderUrl": "https://drive.google.com/drive/folders/1d0F8yhxzhvLvSI5mPXcSwNtCiWLntkQp",
+    "folderTitleObserved": "Blazehenshaw Portfolio - Google Disk",
+    "accessStatus": "blocked",
+    "accessEvidence": "Google Drive API returned 401 Access denied. No credentials provided. The public folder page was reachable, but it did not expose a reliable file inventory through the available non-interactive response.",
+    "importPolicy": "Do not import or classify assets until the folder can be enumerated and each asset can be reviewed. Preserve the original folder structure and never modify source files destructively."
+  },
+  "fieldSchema": [
+    "originalFolder",
+    "originalFilename",
+    "fileType",
+    "width",
+    "height",
+    "aspectRatio",
+    "fileSizeBytes",
+    "checksum",
+    "visualRole",
+    "portfolioDestination",
+    "epkDestination",
+    "importStatus",
+    "approvalStatus",
+    "notes"
+  ],
+  "assets": [],
+  "summary": {
+    "assetCount": 0,
+    "classifiedCount": 0,
+    "importedCount": 0,
+    "approvedCount": 0,
+    "duplicateCount": 0,
+    "corruptCount": 0,
+    "unsuitableResolutionCount": 0,
+    "status": "blocked_pending_source_access"
+  },
+  "nextAction": "Provide a ZIP export of the Google Drive folder or authenticated Drive access with permission to enumerate and download its contents."
+}

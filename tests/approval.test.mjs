@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { PLACEHOLDER_ART, coverFor, art } from '../src/lib/artwork.js';
+
+test('asset registry emits only the local pending placeholder until approval', () => {
+  assert.equal(coverFor({ id: 'unknown' }), null);
+  assert.equal(PLACEHOLDER_ART, '/media/placeholder-art.svg');
+  for (const item of Object.values(art)) assert.equal(item.src, PLACEHOLDER_ART);
+  const manifest = JSON.parse(readFileSync('docs/asset-manifest.json', 'utf8'));
+  assert.equal(manifest.source.accessStatus, 'blocked');
+  assert.equal(manifest.assets.length, 0);
+});
