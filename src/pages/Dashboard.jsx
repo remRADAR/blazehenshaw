@@ -2,14 +2,16 @@ import { useMemo, useState } from 'react';
 import { artist, openQuestions } from '../content/artist.js';
 import { soloReleases, collaborations } from '../content/releases.js';
 import { photography, videos } from '../content/media.js';
+import assetManifest from '../../docs/asset-manifest.json';
 
 const checks = [
   ['Identity', () => Boolean(artist.displayName && artist.shortBio)],
   ['Biography', () => artist.longBio.length > 0],
   ['Catalogue', () => soloReleases.length + collaborations.length > 0],
-  ['Approved photography', () => photography.length > 0],
-  ['Verified visuals', () => videos.length > 0],
+  ['Approved photography', () => photography.some((photo) => photo.approvalStatus === 'approved')],
+  ['Verified video destinations', () => videos.some((video) => Boolean(video.videoId && video.url))],
   ['Professional contacts', () => Boolean(artist.contact.booking || artist.contact.press || artist.contact.management)],
+  ['Drive asset audit', () => assetManifest.source.accessStatus === 'ready'],
 ];
 
 export default function Dashboard() {

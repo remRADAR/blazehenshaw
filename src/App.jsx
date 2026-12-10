@@ -1,17 +1,18 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, useLocation, Link } from 'react-router-dom';
 import { Header, Footer, BackToTop } from './components/Layout.jsx';
 import { ScrollRail } from './components/Motion.jsx';
 import { refreshScroll } from './lib/scrollBus.js';
-import Home from './pages/Home.jsx';
-import Catalog from './pages/Catalog.jsx';
-import ReleaseDetail from './pages/ReleaseDetail.jsx';
-import Press from './pages/Press.jsx';
-import Media from './pages/Media.jsx';
-import Artist from './pages/Artist.jsx';
-import Dashboard from './pages/Dashboard.jsx';
 import { artist } from './content/artist.js';
 import { SEO } from './components/SEO.jsx';
+
+const Home = lazy(() => import('./pages/Home.jsx'));
+const Catalog = lazy(() => import('./pages/Catalog.jsx'));
+const ReleaseDetail = lazy(() => import('./pages/ReleaseDetail.jsx'));
+const Press = lazy(() => import('./pages/Press.jsx'));
+const Media = lazy(() => import('./pages/Media.jsx'));
+const Artist = lazy(() => import('./pages/Artist.jsx'));
+const Dashboard = lazy(() => import('./pages/Dashboard.jsx'));
 
 /** Scrolls to top on navigation, honouring in-page hash targets. */
 function ScrollManager() {
@@ -68,16 +69,22 @@ export default function App() {
         key={pathname}
         style={{ flex: '1 0 auto' }}
       >
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/catalog" element={<Catalog />} />
-          <Route path="/catalog/:id" element={<ReleaseDetail />} />
-          <Route path="/press" element={<Press />} />
-          <Route path="/media" element={<Media />} />
-          <Route path="/artist" element={<Artist />} />
-          <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <Suspense fallback={(
+          <main id="main" className="wrap page-head" role="status" aria-live="polite">
+            <p className="eyebrow">Loading artist page…</p>
+          </main>
+        )}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/catalog" element={<Catalog />} />
+            <Route path="/catalog/:id" element={<ReleaseDetail />} />
+            <Route path="/press" element={<Press />} />
+            <Route path="/media" element={<Media />} />
+            <Route path="/artist" element={<Artist />} />
+            <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </Suspense>
       </div>
       {!isHomeEntry && <Footer />}
       {!isHomeEntry && <BackToTop />}

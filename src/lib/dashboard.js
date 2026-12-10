@@ -70,9 +70,9 @@ export function getDashboardData() {
   const spotifyModes = [
     epSpotify
       ? {
-          id: 'unshakable-ep',
-          label: `${latest.title} EP`,
-          subtitle: `${latest.trackCount}-track ${latest.year} EP`,
+          id: 'featured-release',
+          label: `${latest.title} ${latest.kind}`,
+          subtitle: latest.trackCount ? `${latest.trackCount}-track ${latest.year} ${latest.kind}` : `${latest.year} ${latest.kind}`,
           ...extractSpotifyEmbed(epSpotify, 'dark'),
         }
       : null,

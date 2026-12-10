@@ -1,5 +1,7 @@
 # Initial audit — BLAZEHENSHAW portfolio
 
+> Historical discovery snapshot. The empty-repository and foundation-pending notes below describe the state before implementation. See [`IMPLEMENTATION_STATUS.md`](IMPLEMENTATION_STATUS.md) for current status and verification results.
+
 The destination repository is an authenticated, empty Git repository. The reference repository is a completed React/Vite portfolio with a tested Three.js ribbon homepage, shared design tokens, source-aware content modules, an artist dashboard widget, and a build-time PDF EPK generator. The supplied Google Drive page is publicly reachable, but Drive API credentials are not available in this environment, so the artist media has not been enumerated, downloaded, classified, or approved.
 
 ## Repository state

@@ -10,6 +10,7 @@ import { PageTitle } from '../components/MotionKit.jsx';
 import { WidgetFrame } from '../components/WidgetFrame.jsx';
 import { ArrowIcon, DiscIcon, ExternalIcon, PlayIcon } from '../components/Icons.jsx';
 import { useRevealOnMount } from '../components/Img.jsx';
+import { art } from '../lib/artwork.js';
 
 export default function ReleaseDetail() {
   const { id } = useParams();
@@ -32,7 +33,7 @@ export default function ReleaseDetail() {
     );
   }
 
-  const isFeaturedPortrait = release.id === 'unshakable';
+  const isFeaturedPortrait = release.featured === true;
 
   return (
     <main ref={ref} id="main">
@@ -81,8 +82,8 @@ export default function ReleaseDetail() {
                 {isFeaturedPortrait ? (
                   <>
                     <img
-                      src="/media/promo/image-5.jpg"
-                      alt={`${artist.displayName} — ${release.title} promotional portrait`}
+                      src={art.artistPortrait.src}
+                      alt={art.artistPortrait.alt}
                       decoding="async"
                       ref={(el) => {
                         if (el?.complete) el.classList.add('is-loaded');

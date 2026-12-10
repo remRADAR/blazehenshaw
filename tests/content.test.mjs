@@ -22,6 +22,14 @@ test('accepted EPK source populates only source-backed collections', () => {
   assert.ok(career.some((item) => item.title === 'Best Afrobeats Artist of the Year'));
 });
 
+test('career timeline entries use fields supported by the artist profile renderer', () => {
+  assert.ok(career.length > 0);
+  assert.ok(career.every((item) => Number.isInteger(item.year)));
+  assert.ok(career.every((item) => typeof item.title === 'string' && item.title.length > 0));
+  assert.ok(career.every((item) => ['headline', 'performing', 'award'].includes(item.type)));
+  assert.ok(career.every((item) => [item.date, item.location, item.presentedBy].some(Boolean)));
+});
+
 test('open questions identify the blocked content and asset gates', () => {
   assert.ok(openQuestions.some((q) => q.id === 'assets'));
   assert.ok(openQuestions.some((q) => q.id === 'catalogue'));

@@ -1,5 +1,5 @@
 /**
- * Responsive + accessibility smoke check across the five sections.
+ * Responsive + accessibility smoke check across the website routes.
  *
  *   npm run build && npm run preview &   # or: npx vite preview --port 4173
  *   npm run check:responsive
@@ -27,8 +27,10 @@ const ROUTES = [
   { path: '/media', name: 'media' },
   { path: '/artist', name: 'artist' },
   { path: '/dashboard', name: 'dashboard' },
-  { path: '/downloads/blazehenshaw-epk.html', name: 'epk' },
 ];
+
+// The A4 EPK is a print document, not a mobile web page. It is verified
+// separately for offline opening, embedded assets, and print pagination.
 
 const VIEWPORTS = [
   { name: 'desktop-1440', width: 1440, height: 900, isMobile: false },

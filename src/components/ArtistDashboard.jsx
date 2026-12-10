@@ -19,11 +19,12 @@ export function ArtistDashboard({ isOpen = false, onCloseToGrid }) {
   } = data;
 
   const [activeCardId, setActiveCardId] = useState(STACK_CARDS[0].id);
-  const [spotifyModeId, setSpotifyModeId] = useState(spotifyModes[0]?.id ?? 'unshakable-ep');
+  const latestTracks = Array.isArray(latest.tracks) ? latest.tracks : [];
+  const [spotifyModeId, setSpotifyModeId] = useState(spotifyModes[0]?.id ?? 'featured-release');
   const [spotifyLoaded, setSpotifyLoaded] = useState(false);
 
-  const [visualMode, setVisualMode] = useState('youtube');
-  const [activeVideoId, setActiveVideoId] = useState(officialVideos[0]?.videoId ?? 'tzdEEsPFtIA');
+  const [visualMode, setVisualMode] = useState(officialVideos.length ? 'youtube' : promoReel ? 'reel' : 'pending');
+  const [activeVideoId, setActiveVideoId] = useState(officialVideos[0]?.videoId ?? '');
   const [ytPlaying, setYtPlaying] = useState(false);
 
   // Pause active embedded video cleanly if user returns to the 3D stage grid
@@ -42,22 +43,30 @@ export function ArtistDashboard({ isOpen = false, onCloseToGrid }) {
     setYtPlaying(false);
   };
 
-  const handleWatchMatimba = () => {
-    setVisualMode('youtube');
-    setActiveVideoId('tzdEEsPFtIA');
-    setYtPlaying(true);
-    if (activeCardId === 'release') {
-      setActiveCardId('players');
-    }
-  };
-
   const handleCycleStack = () => {
     const idx = STACK_CARDS.findIndex((c) => c.id === activeCardId);
     const next = STACK_CARDS[(idx + 1) % STACK_CARDS.length];
     setActiveCardId(next.id);
   };
 
-  const renderVisualPlayer = (compactTabs = false) => (
+  const renderVisualPlayer = (compactTabs = false) => {
+    if (!activeVideo && !promoReel) {
+      return (
+        <div className="dash-cell dash-cell--youtube">
+          <div className="dash-cell__head">
+            <div className="dash-cell__title-group">
+              <span className="dash-meta">Visual archive</span>
+              <h3 className="dash-cell__title">Verified video destinations pending</h3>
+            </div>
+          </div>
+          <div className="dash-visual-stage" role="img" aria-label="Artist videos will appear when approved destinations are supplied">
+            <img src="/media/placeholder-art.svg" alt="" />
+          </div>
+          <p className="dash-spotify-note">Official video links were not included in the supplied source.</p>
+        </div>
+      );
+    }
+    return (
     <div className="dash-cell dash-cell--youtube">
       <div className="dash-cell__head">
         <div className="dash-cell__title-group">
@@ -163,7 +172,8 @@ export function ArtistDashboard({ isOpen = false, onCloseToGrid }) {
         )}
       </div>
     </div>
-  );
+    );
+  };
 
   const renderSpotifyPlayer = (tall = false) => (
     <div className={`dash-cell dash-cell--spotify${tall ? ' dash-cell--spotify-tall' : ''}`}>
@@ -330,29 +340,13 @@ export function ArtistDashboard({ isOpen = false, onCloseToGrid }) {
 
                   <div className="dash-release__body">
                     <ol className="dash-tracks" aria-label={`${latest.title} track listing`}>
-                      {latest.tracks.map((track, idx) => {
-                        const hasVideo = track.toLowerCase() === 'matimba';
-                        return (
-                          <li key={track} className="dash-track">
-                            <span className="dash-track__num">
-                              {String(idx + 1).padStart(2, '0')}
-                            </span>
-                            <span className="dash-track__name">{track}</span>
-                            {hasVideo ? (
-                              <button
-                                type="button"
-                                className="dash-track__play"
-                                onClick={handleWatchMatimba}
-                                aria-label={`Watch ${track} official visual in YouTube player`}
-                              >
-                                Visual ▶
-                              </button>
-                            ) : (
-                              <span className="dash-track__dur">Track</span>
-                            )}
-                          </li>
-                        );
-                      })}
+                      {latestTracks.length ? latestTracks.map((track, idx) => (
+                        <li key={track} className="dash-track">
+                          <span className="dash-track__num">{String(idx + 1).padStart(2, '0')}</span>
+                          <span className="dash-track__name">{track}</span>
+                          <span className="dash-track__dur">Track</span>
+                        </li>
+                      )) : <li className="dash-track__name">Track listing not supplied in the source.</li>}
                     </ol>
 
                     <div className="dash-release__links">
@@ -501,28 +495,13 @@ export function ArtistDashboard({ isOpen = false, onCloseToGrid }) {
                   </div>
 
                   <ol className="dash-tracks dash-tracks--spacious" aria-label={`${latest.title} tracks`}>
-                    {latest.tracks.map((track, idx) => {
-                      const hasVideo = track.toLowerCase() === 'matimba';
-                      return (
-                        <li key={track} className="dash-track">
-                          <span className="dash-track__num">
-                            {String(idx + 1).padStart(2, '0')}
-                          </span>
-                          <span className="dash-track__name">{track}</span>
-                          {hasVideo ? (
-                            <button
-                              type="button"
-                              className="dash-track__play"
-                              onClick={handleWatchMatimba}
-                            >
-                              Watch Visual ▶
-                            </button>
-                          ) : (
-                            <span className="dash-track__dur">EP Track</span>
-                          )}
-                        </li>
-                      );
-                    })}
+                    {latestTracks.length ? latestTracks.map((track, idx) => (
+                      <li key={track} className="dash-track">
+                        <span className="dash-track__num">{String(idx + 1).padStart(2, '0')}</span>
+                        <span className="dash-track__name">{track}</span>
+                        <span className="dash-track__dur">Track</span>
+                      </li>
+                    )) : <li className="dash-track__name">Track listing not supplied in the source.</li>}
                   </ol>
 
                   <div className="dash-release__links">

@@ -1,0 +1,31 @@
+# BLAZEHENSHAW source and identity reconciliation
+
+The supplied original EPK remains the controlling, artist-supplied identity record; public sources below verify or conflict with it but do not replace it. Spotify’s artist profile and the Top Charts Africa interview are confirmed identity matches on the evidence in the notes. Other platform and aggregator profiles are candidates or release-metadata corroboration, not verified artist-controlled destinations. A public listing alone does not establish official ownership without reciprocal or owner evidence.
+
+| Claim or data point | Source | Status and confidence | Conflict or limit | Artist/management confirmation? |
+|---|---|---|---|---|
+| Artist identity as given in original EPK | Supplied original EPK (primary identity source; comparison context in the notes) | Primary; highest priority for this portfolio | Public-source conflicts do not silently amend it. | Only if the artist wishes to change or clarify the supplied record. |
+| Spotify artist identity and catalogue | Spotify profile and linked *SYLOM* release [1] [2] | **Confirmed identity match** for catalogue reconciliation; high confidence: profile name plus matching *SYLOM*, *Kojo*, *Ten*, and *Rejected Stone* titles, with profile-to-release link | Spotify biography describes Nigerian Afrobeat/pop; it does not establish EPK-specific legal name, location, career history, or all releases. No artist-supplied Spotify URL/API sync was noted. | Yes for profile ownership/control if portfolio will label the destination “official”; no for the observed catalogue match. |
+| Name and identity bridge | Top Charts Africa interview [3] | **Confirmed identity match**; high confidence in what the page states. Interview names Edem-Ita Richard Henshaw as “Blazehenshaw” and discusses *SYLOM*. | Name ordering differs from EPK’s “HENSHAW EDEM-ITA RICHARD.” Interview says Calabar, Cross River State origin; EPK says Lagos State. Outlet independence is medium confidence; no visible byline or publication date. | Yes to resolve the origin conflict and approve the EPK identity wording. |
+| Audiomack account and *SYLOM* | Audiomack profile and album [4] [5] | **Candidate-only profile**; medium confidence for release association. Account is named “blazehenshaw”; album title and five-track structure align with EPK context and the page links the uploader account. | Track wording/capitalization differs; the EPK’s “Prayer ft. Aries Jando” feature is not shown on the Audiomack album page. Profile stats and Calabar location are platform observations, not verified identity facts. No direct EPK bridge or owner evidence. | Yes before presenting account ownership, biography/location, metrics, or all credits as official. |
+| HyperFollow page for *SYLOM* | DistroKid HyperFollow landing page [6] | **Release metadata corroboration only**; medium confidence for title/artist/year alignment | Page labels itself user-generated. Its outbound links do not prove linked destination ownership; destination platforms corroborate a 2024, five-song *SYLOM*. | Yes before using it as an official artist-controlled link. |
+| Viberate profile and biography | Viberate artist page [7] | **Candidate-only profile**; medium confidence from name and multiple overlapping track titles | Aggregator-derived. Page says Calabar-born and “Kere” began in 2019; “Kere” is absent from the EPK context and Calabar conflicts with EPK’s Lagos State. Analytics lack an as-of date. | Yes before adopting its identity, biography, origin, or metrics; confirm the location conflict. |
+| Apple Music “Henshaw Blaze” profile and credits | Apple Music artist profile and release pages [8] [9] [10] | **Candidate-only / ambiguous name match**; low-to-medium confidence | Profile catalog includes titles not matching the reviewed EPK release list. “FENDI” and “Je Kan Mo” feature credits do not connect the name to the EPK artist. The mismatch is not proof of unrelated identity. | Yes before linking or attributing these releases. |
+| YouTube `@blazehenshaw4647` and Topic channel | YouTube video, channel, and Topic channel [11] [12] [13] | **Candidate-only**; medium confidence for title/catalogue overlap, low for ownership | Channel titles overlap EPK context, but no reciprocal artist-controlled link or owner signal was noted. “Official Video” in the title does not authenticate the uploader. Topic is platform-generated, not proof of artist control. Other similar-name channels remain unassigned. | Yes before marking either destination official or asserting channel ownership. |
+| Press coverage and publication details | Top Charts Africa interview [3] | Interview is direct identity evidence; high confidence for its stated content | Promotional closing; no visible author or publication date. The text’s “tomorrow, 27th of September 2024” is not a verified publication date. No separate performance coverage was verified. | Yes if the portfolio will use the interview as independent editorial endorsement or publish a date/byline. |
+
+## References
+
+[1]: https://open.spotify.com/artist/1Hkmp9Aa260HdZUw8M6Nym "Spotify artist profile: Blazehenshaw"
+[2]: https://open.spotify.com/album/2R9zR4LTWhyuvq9l5qI7jC "Spotify album: SYLOM"
+[3]: https://topchartsafrica.com/blazehenshaw/ "Exclusive Interview with Blaze Henshaw"
+[4]: https://audiomack.com/blazehenshaw "Audiomack artist profile: blazehenshaw"
+[5]: https://audiomack.com/blazehenshaw/album/sylom "Audiomack album page: SYLOM"
+[6]: https://distrokid.com/hyperfollow/blazehenshaw/sylom "DistroKid HyperFollow: SYLOM by Blazehenshaw"
+[7]: https://www.viberate.com/artist/blazehenshaw/ "Viberate artist page: BlazeHenshaw"
+[8]: https://music.apple.com/us/artist/henshaw-blaze/1078918206 "Apple Music artist profile"
+[9]: https://music.apple.com/us/album/fendi-feat-badboy-telz-henshaw-blaze-sky-lolo-mhyty-single/6829206806 "FENDI single by Dicey_omg"
+[10]: https://music.apple.com/us/album/je-kan-mo-feat-henshaw-blaze-single/1480747702 "Je Kan Mo single by Staqk G"
+[11]: https://www.youtube.com/watch?v=PyQ8DcfVxbQ "BLAZEHENSHAW - HOLD UP official video"
+[12]: https://www.youtube.com/channel/UC_HNJCsuIKx3QWvxnB03-7Q "Blaze Henshaw YouTube channel"
+[13]: https://www.youtube.com/channel/UCwkf7jGawWJ_QCMgAkoIc8A "Blazehenshaw Topic channel"

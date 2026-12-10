@@ -1,10 +1,27 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 
 const fail = (message) => { console.error(`[guardian] FAIL: ${message}`); process.exitCode = 1; };
 const manifest = JSON.parse(readFileSync('docs/asset-manifest.json', 'utf8'));
 if (!['blocked', 'ready'].includes(manifest.source.accessStatus)) fail('asset manifest has an invalid access status');
 if (!existsSync('public/media/placeholder-art.svg')) fail('pending placeholder is missing');
+const manifestPaths = new Set();
+for (const asset of manifest.assets) {
+  const key = `${asset.originalFolder}/${asset.originalFilename}`;
+  if (manifestPaths.has(key)) fail(`duplicate asset manifest path: ${key}`);
+  manifestPaths.add(key);
+  if (!['approved', 'source-approved'].includes(asset.approvalStatus)) fail(`registered asset is not explicitly approved: ${key}`);
+  if (!/^[a-f0-9]{64}$/.test(asset.checksum ?? '')) fail(`invalid SHA-256 checksum for ${key}`);
+  const path = join('public/media/epk', asset.originalFilename);
+  if (!existsSync(path)) fail(`manifest asset file is missing: ${path}`);
+  else {
+    const data = readFileSync(path);
+    const checksum = createHash('sha256').update(data).digest('hex');
+    if (checksum !== asset.checksum) fail(`asset checksum mismatch: ${path}`);
+    if (data.length !== asset.fileSizeBytes) fail(`asset byte size mismatch: ${path}`);
+  }
+}
 const registeredMedia = new Set([
   'placeholder-art.svg',
   ...manifest.assets.map((asset) => asset.originalFilename),
@@ -29,11 +46,36 @@ if (!existsSync(epk)) fail('standalone EPK output is missing');
 else {
   const html = readFileSync(epk, 'utf8');
   if (!html.startsWith('<!doctype html>')) fail('EPK is not a complete HTML document');
-  if (!html.includes('data:image/svg+xml;base64,')) fail('EPK does not embed its image assets');
+  if (!html.includes('data:image/jpeg;base64,')) fail('EPK does not embed its source photographs');
+  if (!html.includes('data:font/woff2;base64,')) fail('EPK does not embed its display font');
+  if ((html.match(/<section class="page(?:\s|\")/g) ?? []).length !== 5) fail('EPK must contain five pages, including front and back covers');
+  if (!html.includes('class="page cover"') || !html.includes('class="page back"')) fail('EPK front or back cover is missing');
+  if (/<img[^>]+src=["'](?!data:image\/)/i.test(html)) fail('EPK contains a non-embedded image reference');
+  if ((html.match(/class="page-image"/g) ?? []).length !== 5) fail('EPK source photographs are missing from one or more pages');
   if (/<script[^>]+src=|<link[^>]+href=/i.test(html)) fail('EPK has a mandatory external runtime dependency');
 }
-const source = readFileSync('src/content/artist.js', 'utf8');
-for (const forbidden of ['Chudy', 'chudy', 'Maputo', 'Unshakable', 'Piedade', 'Mozambique']) {
-  if (source.includes(forbidden)) fail(`reference identity leaked into artist content: ${forbidden}`);
+const sourceFiles = [];
+const collectSource = (dir) => {
+  for (const entry of readdirSync(dir)) {
+    const absolute = join(dir, entry);
+    if (statSync(absolute).isDirectory()) collectSource(absolute);
+    else if (/\.(?:js|jsx|css|html|svg)$/i.test(entry)) sourceFiles.push(absolute);
+  }
+};
+collectSource('src');
+for (const path of sourceFiles) {
+  const text = readFileSync(path, 'utf8');
+  for (const match of text.matchAll(/["'`]\/media\/([^"'`\s)]+?\.(?:png|jpe?g|svg|webp|gif|avif))/gi)) {
+    const mediaPath = join('public/media', match[1]);
+    if (!existsSync(mediaPath)) fail(`source media reference does not exist: ${path} -> ${mediaPath}`);
+  }
+}
+const forbiddenNames = ['chudy', 'maputo', 'marrabenta', 'amapiano', 'unshakable', 'piedade', 'mozambique'];
+for (const path of ['public/media/placeholder-art.svg', epk]) {
+  if (existsSync(path)) sourceFiles.push(path);
+}
+for (const path of sourceFiles) {
+  const text = readFileSync(path, 'utf8').toLowerCase();
+  for (const forbidden of forbiddenNames) if (text.includes(forbidden)) fail(`reference identity leaked into ${path}: ${forbidden}`);
 }
 if (process.exitCode !== 1) console.log('[guardian] PASS: manifest, media registry, content guard, and offline EPK checks passed');

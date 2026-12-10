@@ -62,13 +62,6 @@ function VideoPlayer({ video, poster = true }) {
   );
 }
 
-const SHORT_TITLES = {
-  'matimba-official': 'Matimba',
-  'unshakable-ep-channel': 'Current project',
-  'issues-official': 'Issues',
-  'kuma-official': 'Kuma',
-};
-
 export default function Media() {
   const ref = useRevealOnMount();
   const [selectedVisual, setSelectedVisual] = useState('reel');
@@ -133,7 +126,7 @@ export default function Media() {
                     className={`dash-tab${selectedVisual === v.id ? ' is-active' : ''}`}
                     onClick={() => selectVisual(v.id)}
                   >
-                    {SHORT_TITLES[v.id] ?? v.title}
+                    {v.title}
                   </button>
                 ))}
               </div>

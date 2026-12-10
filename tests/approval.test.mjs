@@ -9,7 +9,8 @@ test('asset registry keeps unapproved artwork pending while registering accepted
   for (const item of Object.values(art)) assert.equal(item.src, PLACEHOLDER_ART);
   const manifest = JSON.parse(readFileSync('docs/asset-manifest.json', 'utf8'));
   assert.equal(manifest.source.accessStatus, 'blocked');
-  assert.equal(manifest.assets.length, 5);
-  assert.equal(manifest.summary.approvedCount, 5);
+  assert.equal(manifest.assets.length, 10);
+  assert.equal(manifest.summary.approvedCount, 10);
+  assert.equal(manifest.assets.filter((asset) => asset.importStatus === 'extracted-from-supplied-pdf').length, 5);
   assert.equal(manifest.sourceDocuments[0].status, 'accepted-source');
 });

@@ -10,6 +10,7 @@ import { SocialCards } from '../components/SocialCards.jsx';
 import { art } from '../lib/artwork.js';
 
 const EPK_PATH = '/downloads/blazehenshaw-epk.html';
+const careerTypeLabel = { headline: 'Headline event', performing: 'Performance', award: 'Award' };
 
 export default function Artist() {
   const ref = useRevealOnMount();
@@ -163,7 +164,7 @@ export default function Artist() {
               <article className="timeline__row" key={item.id}>
                 <div className="timeline__when">
                   <span className="timeline__year">{item.year ?? '—'}</span>
-                  <span className="timeline__label">{item.label}</span>
+                  <span className="timeline__label">{careerTypeLabel[item.type] ?? 'Career entry'}</span>
                 </div>
                 <div>
                   <h3 className="timeline__title">
@@ -172,7 +173,9 @@ export default function Artist() {
                       {item.status === 'confirmed' ? 'Confirmed' : 'Needs review'}
                     </Verified>
                   </h3>
-                  <p className="timeline__body">{item.body}</p>
+                  <p className="timeline__body">
+                    {[item.date, item.location, item.presentedBy].filter(Boolean).join(' · ') || 'Listed in the supplied artist EPK.'}
+                  </p>
                 </div>
               </article>
             ))}

@@ -740,8 +740,7 @@ export default function Home() {
 
           <footer className="bot">
             <p>
-              Marrabenta, Afrobeat and Amapiano — music, visuals and press gathered in one live
-              archive.
+              {artist.genreLine} — music, visuals and press gathered in one artist archive.
             </p>
             <div className="mid" aria-label="Portfolio sections">
               <Link to="/catalog">CATALOG</Link>
@@ -805,8 +804,8 @@ export default function Home() {
                   onClick={() => setMenuOpen(false)}
                 >
                   <img
-                    src="/media/promo/image-5.jpg"
-                    alt={`${featured.title} promotional portrait`}
+                    src={art.artistPortrait.src}
+                    alt={art.artistPortrait.alt}
                   />
                   <div>
                     <strong>{featured.title}</strong>

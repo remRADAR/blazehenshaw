@@ -8,6 +8,7 @@ import { ReleaseArtwork } from '../components/ReleaseArtwork.jsx';
 import { ArrowIcon, ExternalIcon } from '../components/Icons.jsx';
 import { useSpringHover } from '../motion/hooks.js';
 import { SPRINGS } from '../motion/spec.js';
+import { art } from '../lib/artwork.js';
 
 /**
  * A press item. The card's lift is driven by the prompt's card spring (260/22)
@@ -119,8 +120,8 @@ export default function Press() {
             <div className="wf-split wf-split--portrait">
               <div className="wf-media-portrait">
                 <img
-                  src="/media/promo/image-2.jpg"
-                  alt="BLAZEHENSHAW press feature portrait"
+                  src={art.profilePortrait.src}
+                  alt={art.profilePortrait.alt}
                   decoding="async"
                   ref={(el) => {
                     if (el?.complete) el.classList.add('is-loaded');
