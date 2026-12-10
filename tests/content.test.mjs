@@ -12,12 +12,14 @@ test('artist identity is BLAZEHENSHAW and contains no copied reference facts', (
   for (const forbidden of ['Chudy', 'chudy', 'Maputo', 'Unshakable', 'Piedade', 'Mozambique']) assert.equal(serialized.includes(forbidden), false);
 });
 
-test('unapproved content collections are empty rather than fabricated', () => {
-  assert.deepEqual(soloReleases, []);
-  assert.deepEqual(collaborations, []);
+test('accepted EPK source populates only source-backed collections', () => {
+  assert.ok(soloReleases.some((release) => release.title === 'Sylom'));
+  assert.ok(collaborations.some((release) => release.credit === 'ft. Feezy NNG'));
   assert.deepEqual(press, []);
-  assert.deepEqual(photography, []);
-  assert.deepEqual(videos, []);
+  assert.equal(photography.length, 5);
+  assert.equal(videos.length, 12);
+  assert.equal(sources[0].id, 'artist-epk-2026');
+  assert.ok(career.some((item) => item.title === 'Best Afrobeats Artist of the Year'));
 });
 
 test('open questions identify the blocked content and asset gates', () => {

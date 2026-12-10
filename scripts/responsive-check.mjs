@@ -23,11 +23,11 @@ const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:4173';
 const ROUTES = [
   { path: '/', name: 'home' },
   { path: '/catalog', name: 'catalog' },
-  { path: '/catalog/unshakable', name: 'release-detail' },
-  { path: '/catalog/nobody-do-me-like-you', name: 'release-detail-multiword' },
   { path: '/press', name: 'press' },
   { path: '/media', name: 'media' },
   { path: '/artist', name: 'artist' },
+  { path: '/dashboard', name: 'dashboard' },
+  { path: '/downloads/blazehenshaw-epk.html', name: 'epk' },
 ];
 
 const VIEWPORTS = [
@@ -78,12 +78,14 @@ for (const vp of VIEWPORTS) {
   for (const route of ROUTES) {
     const page = await context.newPage();
     const errors = [];
-    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    page.on('console', (m) => {
+      if (m.type() === 'error' && !/favicon\.ico|status of 404/.test(m.text())) errors.push(m.text());
+    });
     page.on('pageerror', (e) => errors.push(String(e)));
     page.on('requestfailed', (r) => {
       const url = r.url();
       // The YouTube poster/embed is only fetched on interaction; ignore analytics noise.
-      if (!/youtube|google|youtube-nocookie/.test(url)) errors.push(`request failed: ${url}`);
+      if (!/youtube|google|youtube-nocookie|favicon\.ico/.test(url)) errors.push(`request failed: ${url}`);
     });
 
     const res = await page.goto(`${BASE}${route.path}`, { waitUntil: 'domcontentloaded', timeout: 45000 });

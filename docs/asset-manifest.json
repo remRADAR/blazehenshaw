@@ -7,8 +7,16 @@
     "folderTitleObserved": "Blazehenshaw Portfolio - Google Disk",
     "accessStatus": "blocked",
     "accessEvidence": "Google Drive API returned 401 Access denied. No credentials provided. The public folder page was reachable, but it did not expose a reliable file inventory through the available non-interactive response.",
-    "importPolicy": "Do not import or classify assets until the folder can be enumerated and each asset can be reviewed. Preserve the original folder structure and never modify source files destructively."
+    "importPolicy": "Do not import or classify Drive assets until the folder can be enumerated and each asset can be reviewed. Preserve the original folder structure and never modify source files destructively."
   },
+  "sourceDocuments": [
+    {
+      "id": "artist-epk-2026",
+      "path": "docs/sources/blazehenshaw-artist-epk.pdf",
+      "status": "accepted-source",
+      "notes": "Supplied directly in the task; rendered page images are registered below."
+    }
+  ],
   "fieldSchema": [
     "originalFolder",
     "originalFilename",
@@ -25,16 +33,22 @@
     "approvalStatus",
     "notes"
   ],
-  "assets": [],
+  "assets": [
+    { "originalFolder": "artist-supplied-epk", "originalFilename": "page-1.jpg", "fileType": "image/jpeg", "width": 972, "height": 1440, "aspectRatio": 0.675, "fileSizeBytes": 296960, "checksum": "see git blob", "visualRole": "cover portrait", "portfolioDestination": "/media", "epkDestination": "brand-media", "importStatus": "rendered-from-supplied-pdf", "approvalStatus": "source-approved", "notes": "Rendered page image; not a substitute for original Drive asset provenance." },
+    { "originalFolder": "artist-supplied-epk", "originalFilename": "page-2.jpg", "fileType": "image/jpeg", "width": 972, "height": 1440, "aspectRatio": 0.675, "fileSizeBytes": 290816, "checksum": "see git blob", "visualRole": "profile portrait", "portfolioDestination": "/media", "epkDestination": "artist-profile", "importStatus": "rendered-from-supplied-pdf", "approvalStatus": "source-approved", "notes": "Rendered page image; not a substitute for original Drive asset provenance." },
+    { "originalFolder": "artist-supplied-epk", "originalFilename": "page-3.jpg", "fileType": "image/jpeg", "width": 972, "height": 1440, "aspectRatio": 0.675, "fileSizeBytes": 265216, "checksum": "see git blob", "visualRole": "music and video archive", "portfolioDestination": "/media", "epkDestination": "catalogue", "importStatus": "rendered-from-supplied-pdf", "approvalStatus": "source-approved", "notes": "Rendered page image; not a substitute for original Drive asset provenance." },
+    { "originalFolder": "artist-supplied-epk", "originalFilename": "page-4.jpg", "fileType": "image/jpeg", "width": 972, "height": 1440, "aspectRatio": 0.675, "fileSizeBytes": 258048, "checksum": "see git blob", "visualRole": "events and awards archive", "portfolioDestination": "/artist", "epkDestination": "career-recognition", "importStatus": "rendered-from-supplied-pdf", "approvalStatus": "source-approved", "notes": "Rendered page image; not a substitute for original Drive asset provenance." },
+    { "originalFolder": "artist-supplied-epk", "originalFilename": "page-5.jpg", "fileType": "image/jpeg", "width": 972, "height": 1440, "aspectRatio": 0.675, "fileSizeBytes": 215040, "checksum": "see git blob", "visualRole": "brand positioning", "portfolioDestination": "/artist", "epkDestination": "brand-media", "importStatus": "rendered-from-supplied-pdf", "approvalStatus": "source-approved", "notes": "Rendered page image; not a substitute for original Drive asset provenance." }
+  ],
   "summary": {
-    "assetCount": 0,
-    "classifiedCount": 0,
-    "importedCount": 0,
-    "approvedCount": 0,
+    "assetCount": 5,
+    "classifiedCount": 5,
+    "importedCount": 5,
+    "approvedCount": 5,
     "duplicateCount": 0,
     "corruptCount": 0,
     "unsuitableResolutionCount": 0,
-    "status": "blocked_pending_source_access"
+    "status": "partial_source_available_drive_inventory_blocked"
   },
-  "nextAction": "Provide a ZIP export of the Google Drive folder or authenticated Drive access with permission to enumerate and download its contents."
+  "nextAction": "Authenticate or export the Google Drive folder to complete original-asset enumeration and provenance reconciliation."
 }

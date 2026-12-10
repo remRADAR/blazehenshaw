@@ -13,6 +13,15 @@ import { SocialCards } from '../components/SocialCards.jsx';
 function VideoPlayer({ video, poster = true }) {
   const [active, setActive] = useState(!poster);
 
+  if (!video.videoId) {
+    return (
+      <div className="player player--facade" role="img" aria-label={`${video.title} — source-listed official video, destination pending`}>
+        <img src="/media/epk/page-3.jpg" alt="" loading="lazy" />
+        <span className="player__label">Destination pending</span>
+      </div>
+    );
+  }
+
   if (!active) {
     return (
       <button
@@ -129,7 +138,7 @@ export default function Media() {
                 ))}
               </div>
             )}
-            actions={(
+            actions={(activeVideo?.url || artist.links.youtube) ? (
               <a
                 className="btn btn--sm"
                 href={activeVideo ? activeVideo.url : artist.links.youtube}
@@ -138,7 +147,7 @@ export default function Media() {
               >
                 YouTube <ExternalIcon />
               </a>
-            )}
+            ) : null}
           >
             <div className="wf-split wf-split--stage">
               <div className="wf-stage-media">
@@ -158,7 +167,9 @@ export default function Media() {
                   </div>
                 ) : (
                   <div className="dash-visual-stage dash-visual-stage--fill">
-                    {ytActive ? (
+                    {!activeVideo.videoId ? (
+                      <img src="/media/epk/page-3.jpg" alt="Source-listed BLAZEHENSHAW visual archive" />
+                    ) : ytActive ? (
                       <iframe
                         className="dash-iframe"
                         src={buildYouTubeEmbedUrl(activeVideo.videoId, { autoplay: true })}

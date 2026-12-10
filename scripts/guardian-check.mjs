@@ -1,12 +1,28 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 const fail = (message) => { console.error(`[guardian] FAIL: ${message}`); process.exitCode = 1; };
 const manifest = JSON.parse(readFileSync('docs/asset-manifest.json', 'utf8'));
 if (!['blocked', 'ready'].includes(manifest.source.accessStatus)) fail('asset manifest has an invalid access status');
 if (!existsSync('public/media/placeholder-art.svg')) fail('pending placeholder is missing');
-for (const file of readdirSync('public/media')) {
-  if (file !== 'placeholder-art.svg') fail(`unregistered public media file: ${file}`);
+const registeredMedia = new Set([
+  'placeholder-art.svg',
+  ...manifest.assets.map((asset) => asset.originalFilename),
+]);
+const mediaFiles = [];
+const walk = (dir, prefix = '') => {
+  for (const entry of readdirSync(dir)) {
+    const absolute = join(dir, entry);
+    const relative = `${prefix}${entry}`;
+    if (statSync(absolute).isDirectory()) walk(absolute, `${relative}/`);
+    else mediaFiles.push({ relative, basename: entry });
+  }
+};
+walk('public/media');
+for (const file of mediaFiles) {
+  if (file.relative !== 'placeholder-art.svg' && !registeredMedia.has(file.basename)) {
+    fail(`unregistered public media file: ${file.relative}`);
+  }
 }
 const epk = 'public/downloads/blazehenshaw-epk.html';
 if (!existsSync(epk)) fail('standalone EPK output is missing');
