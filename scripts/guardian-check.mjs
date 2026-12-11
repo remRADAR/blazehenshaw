@@ -78,4 +78,63 @@ for (const path of sourceFiles) {
   const text = readFileSync(path, 'utf8').toLowerCase();
   for (const forbidden of forbiddenNames) if (text.includes(forbidden)) fail(`reference identity leaked into ${path}: ${forbidden}`);
 }
-if (process.exitCode !== 1) console.log('[guardian] PASS: manifest, media registry, content guard, and offline EPK checks passed');
+
+// Design governance: foundational variables have one canonical owner.
+const styleDir = 'src/styles';
+const cssFiles = readdirSync(styleDir).filter((name) => name.endsWith('.css')).sort();
+const canonicalTokens = [
+  '--bg', '--ink', '--ink-raised', '--ink-panel', '--ink-line', '--ink-line-strong',
+  '--vante-ink', '--mid', '--line', '--bone', '--bone-dim', '--bone-faint',
+  '--gold', '--gold-bright', '--gold-faint', '--font-sans', '--font-display',
+  '--font-poster', '--font-mono', '--gutter', '--max', '--section-y', '--header-h',
+  '--ease-out', '--ease-in-out', '--ease-spring', '--dur-fast', '--dur', '--dur-slow',
+  '--dur-reveal', '--radius', '--shadow-lift',
+];
+const tokenSources = new Map(canonicalTokens.map((token) => [token, []]));
+const cssText = new Map();
+for (const file of cssFiles) {
+  const path = join(styleDir, file);
+  const text = readFileSync(path, 'utf8');
+  cssText.set(file, text);
+  for (const match of text.matchAll(/:root\s*\{([^}]*)\}/gs)) {
+    for (const token of canonicalTokens) {
+      if (new RegExp(`(?:^|[;\\s])${token.replaceAll('-', '\\-')}\\s*:`).test(match[1])) {
+        tokenSources.get(token).push(file);
+      }
+    }
+  }
+}
+for (const [token, owners] of tokenSources) {
+  if (owners.length !== 1 || owners[0] !== 'tokens.css') {
+    fail(`foundational token ${token} must be defined exactly once in tokens.css (found: ${owners.join(', ') || 'none'})`);
+  }
+}
+
+// Literal colors are permitted only when they are in the reviewed inventory.
+// This prevents casual additions and duplicate hardcoded treatments. Removing
+// literals is always allowed; adding/changing one requires an explicit review.
+const literalAllowlist = JSON.parse(readFileSync('scripts/design-style-allowlist.json', 'utf8'));
+const colorPattern = /(?<![\w-])#(?:[0-9a-fA-F]{3,8})\b|rgba?\([^)]*\)/g;
+for (const file of cssFiles) {
+  const counts = new Map();
+  for (const color of cssText.get(file).matchAll(colorPattern)) counts.set(color[0], (counts.get(color[0]) ?? 0) + 1);
+  const approved = literalAllowlist.files[join(styleDir, file)] ?? {};
+  for (const [color, count] of counts) {
+    if (count > (approved[color] ?? 0)) fail(`unapproved hardcoded color in ${join(styleDir, file)}: ${color} occurs ${count} times; approved ${approved[color] ?? 0}`);
+  }
+}
+
+// Any stylesheet defining keyframes must declare reduced-motion handling.
+for (const [file, text] of cssText) {
+  if (/@keyframes\b/.test(text) && !/@media\s*\(prefers-reduced-motion:\s*reduce\)/.test(text)) {
+    fail(`motion stylesheet lacks a reduced-motion rule: ${join(styleDir, file)}`);
+  }
+}
+const responsiveCheck = readFileSync('scripts/responsive-check.mjs', 'utf8');
+if (!/width:\s*320/.test(responsiveCheck) || !/horizontal overflow/.test(responsiveCheck)) {
+  fail('responsive verification must retain its 320px viewport and horizontal-overflow assertion');
+}
+const motionCheck = readFileSync('scripts/motion-check.mjs', 'utf8');
+if (!/reduced motion/i.test(motionCheck)) fail('motion verification must retain its reduced-motion pass');
+
+if (process.exitCode !== 1) console.log('[guardian] PASS: manifest, media, content, EPK, token ownership, literal allowlist, motion, and responsive governance checks passed');

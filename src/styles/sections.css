@@ -1050,8 +1050,22 @@
   color: var(--gold);
 }
 
+.pending > strong {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
 .pending dd {
   margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.68;
+  color: var(--bone-dim);
+}
+
+.pending > span {
   font-size: 0.82rem;
   line-height: 1.68;
   color: var(--bone-dim);

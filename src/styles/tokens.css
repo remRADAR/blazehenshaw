@@ -1,38 +1,37 @@
 /* ============================================================================
    Design tokens
-   Premium monochrome with a single restrained gold accent.
+   Canonical Vante foundation: charcoal, warm white, Inter Tight, and Plex Mono.
    ========================================================================== */
 
 :root {
-  /* Surface */
-  --ink: #08080a;
-  --ink-raised: #0e0e10;
-  --ink-panel: #121214;
-  --ink-line: rgba(255, 255, 255, 0.1);
-  --ink-line-strong: rgba(255, 255, 255, 0.2);
+  /* Canonical website foundation: values match the final Vante cascade on the
+     pre-migration branch. EPK print styles are deliberately independent. */
+  --bg: #0a0a0b;
+  --ink: #0a0a0b;
+  --ink-raised: #111113;
+  --ink-panel: #151518;
+  --ink-line: rgba(244, 241, 234, 0.14);
+  --ink-line-strong: rgba(244, 241, 234, 0.28);
+  --vante-ink: #f4f1ea;
+  --mid: #8d8b86;
+  --line: rgba(244, 241, 234, 0.14);
+  --bone: #f4f1ea;
+  --bone-dim: #b5b2ab;
+  --bone-faint: #8d8b86;
+  --gold: #f4f1ea;
+  --gold-bright: #ffffff;
+  --gold-faint: rgba(244, 241, 234, 0.22);
 
-  /* Type */
-  --bone: #f2efe9;
-  --bone-dim: #b6b1a8;
-  --bone-faint: #8a857d;
+  --font-sans: 'Inter Tight', system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter Tight', system-ui, -apple-system, sans-serif;
+  --font-poster: 'Inter Tight', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
 
-  /* Accent — used sparingly: rules, labels, one word, hover states */
-  --gold: #c9a96a;
-  --gold-bright: #e0c48c;
-  --gold-faint: rgba(201, 169, 106, 0.24);
+  --gutter: clamp(1.1rem, 2.05vw, 2rem);
+  --max: 1600px;
+  --section-y: clamp(5rem, 11vw, 10rem);
+  --header-h: 62px;
 
-  /* The poster face is bundled locally under OFL; other text remains system-first. */
-  --font-display: Georgia, 'Times New Roman', serif;
-  --font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-  --font-poster: 'Sofia Sans Extra Condensed', Impact, 'Arial Narrow', 'Liberation Sans Narrow', 'DejaVu Sans Condensed', sans-serif;
-  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-
-  /* Rhythm */
-  --gutter: clamp(1rem, 1.8vw, 3rem);
-  --max: 1440px;
-  --section-y: clamp(4.5rem, 11vh, 9rem);
-
-  /* Motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-spring: cubic-bezier(0.34, 1.4, 0.5, 1);
@@ -40,14 +39,10 @@
   --dur: 480ms;
   --dur-slow: 900ms;
   --dur-reveal: 1100ms;
-
-  /* Chrome */
-  --header-h: 64px;
   --radius: 2px;
   --shadow-lift: 0 24px 60px -20px rgba(0, 0, 0, 0.8);
 }
 
-@media (min-width: 900px) { :root { --header-h: 64px; } }
 
 /* ---------------------------------------------------------------- reset -- */
 

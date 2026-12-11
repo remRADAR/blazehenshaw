@@ -1,22 +1,4 @@
 /* Editorial reconstruction layer: hierarchy and composition are independent of the prior gold-led art direction. */
-:root {
-  --ink: #090909;
-  --ink-raised: #101010;
-  --ink-panel: #151515;
-  --ink-line: rgba(255, 255, 255, 0.16);
-  --ink-line-strong: rgba(255, 255, 255, 0.32);
-  --bone: #f2f1ed;
-  --bone-dim: #b6b5b1;
-  --bone-faint: #858480;
-  --gold: #e5e4df;
-  --gold-bright: #fff;
-  --gold-faint: rgba(255, 255, 255, 0.2);
-  --gutter: clamp(1.1rem, 2.05vw, 2rem);
-  --max: 1600px;
-  --section-y: clamp(5rem, 11vw, 10rem);
-  --header-h: 62px;
-}
-
 html { scroll-padding-top: calc(var(--header-h) + 1rem); }
 body { background: var(--ink); }
 .hdr { border-bottom-color: var(--ink-line); }

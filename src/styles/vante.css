@@ -4,32 +4,6 @@
    (Inter Tight + IBM Plex Mono) across the one-page entry and every route.
    ========================================================================== */
 
-:root {
-  --bg: #0a0a0b;
-  --ink: #0a0a0b;
-  --ink-raised: #111113;
-  --ink-panel: #151518;
-  --ink-line: rgba(244, 241, 234, 0.14);
-  --ink-line-strong: rgba(244, 241, 234, 0.28);
-
-  --vante-ink: #f4f1ea;
-  --mid: #8d8b86;
-  --line: rgba(244, 241, 234, 0.14);
-
-  --bone: #f4f1ea;
-  --bone-dim: #b5b2ab;
-  --bone-faint: #8d8b86;
-
-  --gold: #f4f1ea;
-  --gold-bright: #ffffff;
-  --gold-faint: rgba(244, 241, 234, 0.22);
-
-  --font-sans: 'Inter Tight', system-ui, -apple-system, sans-serif;
-  --font-display: 'Inter Tight', system-ui, -apple-system, sans-serif;
-  --font-poster: 'Inter Tight', system-ui, -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-}
-
 html {
   background: var(--bg);
 }

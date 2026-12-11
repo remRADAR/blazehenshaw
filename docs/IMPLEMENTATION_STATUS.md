@@ -23,19 +23,21 @@ The timeline renderer now uses the fields present in the structured career data.
 ## Phase status
 
 - **Phase 0 — Evidence:** Baseline, architecture, known defects, source reconciliation, and current limitations are documented.
-- **Phase 1 — Design system:** Existing tokens and motion primitives remain in use, and browser checks cover several shared interactions. A full token inventory and consolidation audit is still outstanding.
+- **Phase 1 — Design system:** Completed the first evidence-based audit and safe foundational-token consolidation. The canonical token inventory, component coverage, cascade findings, and migration plan are in `docs/design-audit/`. The stylesheet architecture still has component-level cascade overlaps and reviewed color-literal exceptions; these remain for later selector-by-selector work.
 - **Phase 2 — Identity and media:** Source reconciliation and timeline/media-reference fixes are implemented. Recursive Drive inventory and approval-based imports are blocked on ZIP export or authenticated access.
 - **Phase 3 — Catalogue:** Static artist content remains. No Spotify API integration, scheduled sync, reconciliation log, or verified official artist ID is active.
 - **Phase 4 — Highlights:** A verified catalogue event/lifecycle system is not implemented.
 - **Phase 5 — Audience and professional network:** Consent-aware registration, secure contact storage, exports, and privacy workflows are not implemented.
 - **Phase 6 — Dashboard and EPK:** The standalone EPK is implemented and print-checked. The dashboard is a local draft interface without production authentication or persistence.
-- **Phase 7 — Guardian and verification:** The current Guardian and test suites pass the checks listed below. They do not establish production readiness or verify future authentication, persistence, or catalogue-sync paths.
+- **Phase 7 — Guardian and verification:** Guardian now enforces canonical foundational-token ownership, reviewed color-literal counts, reduced-motion coverage for keyframe sheets, and retained responsive/motion test gates. Unit/build, motion, responsive, and ribbon browser checks passed as described below. These checks do not establish production readiness or verify future authentication, persistence, or catalogue-sync paths.
 
 ## Verification evidence
 
-`npm run check` passed: 9 tests passed, 0 failed, and the Vite production build completed. `node scripts/guardian-check.mjs` passed. `git diff --check` passed.
+`npm run check` passed: 9 tests passed, 0 failed, and the Vite production build completed. `node scripts/guardian-check.mjs` passed with the new design-governance checks. `git diff --check` passed.
 
 `npm run check:motion` passed 46/46 browser checks, including reduced-motion behavior. `npm run check:responsive` passed six website routes across eight viewport sizes plus a reduced-motion pass, with 0 errors and 0 warnings. The check wrote its report and screenshots under `docs/visual-parity/blazehenshaw/`. The fixed-A4 EPK is checked separately from mobile website layouts.
+
+Matched baseline captures are preserved in `docs/design-audit/before/`; post-migration captures are in `docs/design-audit/after/`. Browser screenshot comparisons at 1440×900 and 390×844 produced pixel-identical matched captures for Home’s reduced-motion state, Catalogue, Artist, Press, and Dashboard. Media desktop was identical; Media mobile differed by 647 pixels, consistent with image/load timing. The original ribbon was exercised at both viewports: opening progress `0.000`, grid-ready progress `0.914`, six visible grid links, and no page errors. Dashboard readiness label/state styles were verified against rendered `strong/span` nodes at desktop and mobile.
 
 The production build still reports a Vite chunk-size warning. The minified Home chunk is 542.13 kB (138.20 kB gzip); the application entry is 28.22 kB (9.60 kB gzip). A vendor split was measured: Three.js became a 524.14 kB chunk and Home fell to 17.46 kB, but the warning remained and the split added another request. That experiment was reverted; the current build retains route-level splitting and the warning is recorded rather than hidden.
 
@@ -57,7 +59,17 @@ The workspace also contains `docs/skills.md` and a generated `skills/` Google Wo
 2. Confirm the official Spotify artist URL and resolve the Lagos State/Calabar conflict with the artist or management. Confirm official social/video links and professional contacts before publishing them.
 3. Select and implement a backend, identity provider, roles, secure persistence, consent controls, audit history, and export/deletion workflows before presenting the dashboard or audience network as production infrastructure.
 4. Implement and test catalogue synchronization and release-highlight lifecycle only after the official artist identity and suitable hosting/data architecture are confirmed.
-5. Complete the token audit, extend Guardian coverage to the future backend and catalogue paths, review dependency advisories, and run the independent Mistral Vibe audit.
+5. Continue selector-level token consolidation and remove remaining inline Dashboard styling; extend Guardian coverage as new components and future backend/catalogue paths are approved, review dependency advisories, and run the independent Mistral Vibe audit.
 6. Continue reducing the Home/Three.js bundle without masking the current Vite warning.
 
 No catalogue synchronization, audience storage, production dashboard, Drive import, merge, or deployment is claimed as complete.
+
+## Design-system audit artifacts
+
+- `docs/design-audit/MIGRATION_PLAN.md` — evidence-based authority decision and migration sequence, written before style changes.
+- `docs/design-audit/TOKEN_INVENTORY.md` — generated token inventory, duplicates/unused candidates, literal color policy, motion/responsive coverage, route/component coverage, exceptions, and next work.
+- `scripts/design-token-inventory.mjs` — reproducible CSS token inventory generator.
+- `scripts/design-style-allowlist.json` — reviewed CSS color-literal occurrence baseline used by Guardian.
+- `docs/design-audit/before/` and `docs/design-audit/after/` — matched viewport screenshots, including ribbon opening/grid states and dashboard readiness evidence.
+
+The foundational token migration preserves the existing final Vante computed values: the charcoal/warm-white palette, Inter Tight and IBM Plex Mono type roles, 1600px max width, current gutter/section rhythm, and 62px inner header. The EPK remains an intentional print-system exception. The Vite warning remains: the minified Home chunk is 542.13 kB (138.20 kB gzip).
