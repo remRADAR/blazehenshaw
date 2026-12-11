@@ -1,6 +1,6 @@
 # BLAZEHENSHAW implementation status
 
-Captured 10 December 2026. Repository: [remRADAR/blazehenshaw](https://github.com/remRADAR/blazehenshaw). Starting baseline: `d1b5610188af5d62460a6f89fde3c51d3be9916a` on `main`. Implementation work is on `work/asset-intake-and-audit`. No pull request was merged, no production deployment was made, and no production configuration was changed.
+Updated 11 December 2026. Repository: [remRADAR/blazehenshaw](https://github.com/remRADAR/blazehenshaw). The implementation branch is `work/asset-intake-and-audit`. No pull request was merged, no production deployment was made, and no production configuration was changed.
 
 ## Architecture and implementation
 
@@ -29,7 +29,7 @@ The timeline renderer now uses the fields present in the structured career data.
 - **Phase 4 — Highlights:** A verified catalogue event/lifecycle system is not implemented.
 - **Phase 5 — Audience and professional network:** Consent-aware registration, secure contact storage, exports, and privacy workflows are not implemented.
 - **Phase 6 — Dashboard and EPK:** The standalone EPK is implemented and print-checked. The dashboard is a local draft interface without production authentication or persistence.
-- **Phase 7 — Guardian and verification:** Guardian now enforces canonical foundational-token ownership, reviewed color-literal counts, reduced-motion coverage for keyframe sheets, and retained responsive/motion test gates. Unit/build, motion, responsive, and ribbon browser checks passed as described below. These checks do not establish production readiness or verify future authentication, persistence, or catalogue-sync paths.
+- **Phase 7 — Guardian and verification:** Guardian now enforces canonical foundational-token ownership, reviewed color-literal counts, per-file JSX inline-style ceilings, reduced-motion coverage for keyframe sheets, and retained responsive/motion test gates. Unit/build, motion, responsive, and ribbon browser checks passed as described below. These checks do not establish production readiness or verify future authentication, persistence, or catalogue-sync paths.
 
 ## Verification evidence
 
@@ -50,6 +50,7 @@ An earlier `npm ci` run reported one high and one moderate advisory in the React
 - **Asset intake and Guardian:** `scripts/prepare-asset-intake.mjs`, `scripts/guardian-check.mjs`, `tests/asset-intake.test.mjs`, and `tests/epk.test.mjs`.
 - **Application and design:** `src/App.jsx`, `src/components/ArtistDashboard.jsx`, `src/lib/dashboard.js`, `src/pages/Artist.jsx`, `src/pages/Dashboard.jsx`, `src/pages/Home.jsx`, `src/pages/Media.jsx`, `src/pages/Press.jsx`, `src/pages/ReleaseDetail.jsx`, `src/styles/sections.css`, `src/styles/stage-backdrop.css`, and `src/styles/vante.css`.
 - **Checks and configuration:** `scripts/responsive-check.mjs`, `tests/approval.test.mjs`, `tests/content.test.mjs`, and `package.json`.
+- **Design governance:** `src/styles/tokens.css`, `src/styles/reconstruction.css`, `src/styles/modern-pass.css`, `src/styles/vante.css`, and `src/styles/sections.css`; `scripts/guardian-check.mjs`, `scripts/design-token-inventory.mjs`, `scripts/design-style-allowlist.json`, `scripts/design-style-bypass-allowlist.json`; `docs/design-audit/MIGRATION_PLAN.md`, `docs/design-audit/TOKEN_INVENTORY.md`, and the before/after screenshot captures.
 
 The workspace also contains `docs/skills.md` and a generated `skills/` Google Workspace bundle from `gws generate-skills`. They are outside the BLAZEHENSHAW application changes and are excluded from its implementation commit.
 
@@ -70,6 +71,7 @@ No catalogue synchronization, audience storage, production dashboard, Drive impo
 - `docs/design-audit/TOKEN_INVENTORY.md` — generated token inventory, duplicates/unused candidates, literal color policy, motion/responsive coverage, route/component coverage, exceptions, and next work.
 - `scripts/design-token-inventory.mjs` — reproducible CSS token inventory generator.
 - `scripts/design-style-allowlist.json` — reviewed CSS color-literal occurrence baseline used by Guardian.
+- `scripts/design-style-bypass-allowlist.json` — reviewed per-file ceilings for existing JSX inline-style exceptions; Guardian rejects increases.
 - `docs/design-audit/before/` and `docs/design-audit/after/` — matched viewport screenshots, including ribbon opening/grid states and dashboard readiness evidence.
 
 The foundational token migration preserves the existing final Vante computed values: the charcoal/warm-white palette, Inter Tight and IBM Plex Mono type roles, 1600px max width, current gutter/section rhythm, and 62px inner header. The EPK remains an intentional print-system exception. The Vite warning remains: the minified Home chunk is 542.13 kB (138.20 kB gzip).

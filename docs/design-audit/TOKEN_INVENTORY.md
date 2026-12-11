@@ -900,6 +900,19 @@ Interactive pseudo-state selector counts: `:active (vante.css)` 4; `:disabled (s
 
 Stylesheets with an explicit reduced-motion media block: `animation.css` (1), `chrome.css` (2), `marquee.css` (1), `modern-pass.css` (1), `motion-lumora.css` (1), `motion.css` (1), `reconstruction.css` (2), `sections.css` (1), `tokens.css` (1), `vante.css` (2).
 
+### JSX inline-style bypasses
+
+These existing `style=` prop counts are migration exceptions. Guardian rejects growth above each reviewed file ceiling; this baseline does not approve the styles as a target design pattern.
+
+- `src/App.jsx`: 4 occurrence(s); reviewed ceiling 4.
+- `src/components/Img.jsx`: 1 occurrence(s); reviewed ceiling 1.
+- `src/components/Motion.jsx`: 2 occurrence(s); reviewed ceiling 2.
+- `src/components/MotionKit.jsx`: 3 occurrence(s); reviewed ceiling 3.
+- `src/pages/Artist.jsx`: 4 occurrence(s); reviewed ceiling 4.
+- `src/pages/Catalog.jsx`: 2 occurrence(s); reviewed ceiling 2.
+- `src/pages/Dashboard.jsx`: 9 occurrence(s); reviewed ceiling 9.
+- `src/pages/Home.jsx`: 1 occurrence(s); reviewed ceiling 1.
+- `src/pages/ReleaseDetail.jsx`: 7 occurrence(s); reviewed ceiling 7.
 
 ## Unused and duplicate candidates
 

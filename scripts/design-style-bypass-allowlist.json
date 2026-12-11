@@ -1,0 +1,14 @@
+{
+  "description": "Reviewed ceilings for existing JSX style props. These are migration exceptions, not approved design targets; Guardian rejects increases until each new inline style is reviewed.",
+  "files": {
+    "src/App.jsx": 4,
+    "src/components/Img.jsx": 1,
+    "src/components/Motion.jsx": 2,
+    "src/components/MotionKit.jsx": 3,
+    "src/pages/Artist.jsx": 4,
+    "src/pages/Catalog.jsx": 2,
+    "src/pages/Dashboard.jsx": 9,
+    "src/pages/Home.jsx": 1,
+    "src/pages/ReleaseDetail.jsx": 7
+  }
+}

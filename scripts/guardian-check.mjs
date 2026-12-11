@@ -124,6 +124,19 @@ for (const file of cssFiles) {
   }
 }
 
+// Inline JSX styles bypass shared component classes and semantic tokens. Keep
+// reviewed legacy occurrences visible and prevent unreviewed growth.
+const bypassAllowlist = JSON.parse(readFileSync('scripts/design-style-bypass-allowlist.json', 'utf8'));
+for (const path of sourceFiles.filter((file) => /\.(?:js|jsx|ts|tsx)$/i.test(file))) {
+  const text = readFileSync(path, 'utf8');
+  const count = [...text.matchAll(/\bstyle\s*=/g)].length;
+  const approved = bypassAllowlist.files[path] ?? 0;
+  if (count > approved) fail(`unreviewed inline-style bypass in ${path}: ${count} occurrences; reviewed ceiling ${approved}`);
+}
+for (const [path, count] of Object.entries(bypassAllowlist.files)) {
+  if (!existsSync(path) && count > 0) fail(`inline-style bypass baseline references missing source: ${path}`);
+}
+
 // Any stylesheet defining keyframes must declare reduced-motion handling.
 for (const [file, text] of cssText) {
   if (/@keyframes\b/.test(text) && !/@media\s*\(prefers-reduced-motion:\s*reduce\)/.test(text)) {
@@ -137,4 +150,4 @@ if (!/width:\s*320/.test(responsiveCheck) || !/horizontal overflow/.test(respons
 const motionCheck = readFileSync('scripts/motion-check.mjs', 'utf8');
 if (!/reduced motion/i.test(motionCheck)) fail('motion verification must retain its reduced-motion pass');
 
-if (process.exitCode !== 1) console.log('[guardian] PASS: manifest, media, content, EPK, token ownership, literal allowlist, motion, and responsive governance checks passed');
+if (process.exitCode !== 1) console.log('[guardian] PASS: manifest, media, content, EPK, token ownership, literal and inline-style bypass baselines, motion, and responsive governance checks passed');

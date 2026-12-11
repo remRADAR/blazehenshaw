@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const dir = 'src/styles';
@@ -11,6 +11,7 @@ const keyframes = [];
 const propertyValues = new Map();
 const interactionStates = new Map();
 const reducedMotion = new Map();
+const inlineStyles = new Map();
 const propertyGroups = [
   ['Typography scale and roles', /^(font-family|font-size|font-weight|line-height|letter-spacing|text-transform)$/],
   ['Spacing and layout literals', /^(gap|row-gap|column-gap|margin|padding|width|min-width|max-width|height|min-height|max-height|inset|top|right|bottom|left)$/],
@@ -61,6 +62,18 @@ for (const file of files) {
   const reducedCount = [...text.matchAll(/@media\s*\(prefers-reduced-motion:\s*reduce\)/g)].length;
   if (reducedCount) reducedMotion.set(file, reducedCount);
 }
+const collectScripts = (dir) => {
+  for (const entry of readdirSync(dir)) {
+    const path = join(dir, entry);
+    if (statSync(path).isDirectory()) collectScripts(path);
+    else if (/\.(?:js|jsx|ts|tsx)$/i.test(entry)) {
+      const count = [...readFileSync(path, 'utf8').matchAll(/\bstyle\s*=/g)].length;
+      if (count) inlineStyles.set(path, count);
+    }
+  }
+};
+collectScripts('src');
+const bypassAllowlist = JSON.parse(readFileSync('scripts/design-style-bypass-allowlist.json', 'utf8'));
 const tokenRows = [...declarations.entries()].sort(([a], [b]) => category(a).localeCompare(category(b)) || a.localeCompare(b));
 const lines = [
   '# Design-token inventory and component coverage', '',
@@ -82,6 +95,11 @@ lines.push('', '### Interactive states', '',
   `Interactive pseudo-state selector counts: ${[...interactionStates].sort(([a], [b]) => a.localeCompare(b)).map(([state, count]) => `\`${state}\` ${count}`).join('; ')}.`, '',
   '### Reduced-motion declarations', '',
   `Stylesheets with an explicit reduced-motion media block: ${[...reducedMotion].sort(([a], [b]) => a.localeCompare(b)).map(([file, count]) => `\`${file}\` (${count})`).join(', ') || 'none'}.`, '');
+lines.push('### JSX inline-style bypasses', '',
+  'These existing `style=` prop counts are migration exceptions. Guardian rejects growth above each reviewed file ceiling; this baseline does not approve the styles as a target design pattern.', '');
+for (const [file, count] of [...inlineStyles].sort(([a], [b]) => a.localeCompare(b))) {
+  lines.push(`- \`${file}\`: ${count} occurrence(s); reviewed ceiling ${bypassAllowlist.files[file] ?? 0}.`);
+}
 const unused = tokenRows.filter(([name]) => !references.has(name)).map(([name]) => `\`${name}\``);
 const sameValues = new Map();
 for (const [name, values] of declarations) for (const entry of values) {
