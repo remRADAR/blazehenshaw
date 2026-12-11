@@ -44,7 +44,7 @@ export default function Artist() {
         <div className="wrap">
           <WidgetFrame
             kicker="03 · Artist & EPK"
-            title={`${artist.displayName} — ${artist.originLine}`}
+            title={`${artist.displayName} — From ${artist.originLine}`}
             panelKey="artist-frame"
             actions={(
               <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -85,8 +85,12 @@ export default function Artist() {
 
                 <dl className="wf-facts">
                   <div>
-                    <dt>Based</dt>
+                    <dt>Origin</dt>
                     <dd>{artist.originLine}</dd>
+                  </div>
+                  <div>
+                    <dt>Based</dt>
+                    <dd>{artist.baseLine}</dd>
                   </div>
                   <div>
                     <dt>Label</dt>

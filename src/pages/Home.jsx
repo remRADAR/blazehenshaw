@@ -836,7 +836,8 @@ export default function Home() {
           </div>
 
           <div className="vante-menu__foot">
-            <span>{artist.originLine}</span>
+            <span>From {artist.originLine}</span>
+            <span>Based in {artist.baseLine}</span>
             <span>Management: {artist.contact.management}</span>
           </div>
         </div>

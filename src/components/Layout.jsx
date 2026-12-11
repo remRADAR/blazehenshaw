@@ -100,7 +100,7 @@ export function Header() {
           </nav>
 
           <div className="drawer__foot">
-            <p className="micro">{artist.originLine}</p>
+            <p className="micro">From {artist.originLine}<br />Based in {artist.baseLine}</p>
             <a
               className="btn"
               href={artist.links.appleMusic ?? '#contact'}

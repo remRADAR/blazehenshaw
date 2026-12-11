@@ -55,7 +55,7 @@ html,body{margin:0;min-width:0;background:#171717;color:var(--white);font-family
 .cover-title{position:relative;z-index:1;margin:0;text-align:center;white-space:nowrap;font:900 36mm/.82 var(--display);letter-spacing:-.025em;text-transform:uppercase;color:transparent;-webkit-text-stroke:.45mm var(--white);text-shadow:0 0 1px rgba(255,255,255,.3)}
 .cover-caption{display:flex;justify-content:space-between;gap:4mm;align-items:center;font:700 9pt/1.15 var(--display);text-transform:uppercase;letter-spacing:.08em}
 .cover-caption span:last-child{text-align:right}
-.meta-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2.5mm;padding:0 0 6mm;border-bottom:1px solid var(--line);margin-bottom:8mm}
+.meta-strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2.5mm;padding:0 0 6mm;border-bottom:1px solid var(--line);margin-bottom:8mm}
 .meta-item{text-align:center;min-width:0}.meta-item span{display:block;font-size:7.7pt;line-height:1.05;margin-bottom:1.5mm}.meta-item strong{display:block;font-size:7pt;line-height:1.15;text-transform:uppercase;overflow-wrap:anywhere}
 .section-title{margin:0 0 3mm;font:900 23pt/.9 var(--display);text-transform:uppercase;letter-spacing:.01em}
 .section-kicker{font-size:8pt;letter-spacing:.16em}
@@ -125,13 +125,13 @@ html,body{margin:0;min-width:0;background:#171717;color:var(--white);font-family
 <section class="page cover" aria-label="Front cover">
 <h1 class="cover-title">${esc(artist.displayName)}</h1>
 ${image(coverPhoto, `${artist.displayName} portrait from the artist-supplied EPK`)}
-<div class="cover-caption"><span>${esc(artist.roleLine)}</span><span>${esc(artist.originLine)}<br>${esc(artist.genreLine)}</span></div>
+<div class="cover-caption"><span>${esc(artist.roleLine)}</span><span>From ${esc(artist.originLine)}<br>Based in ${esc(artist.baseLine)}<br>${esc(artist.genreLine)}</span></div>
 <div class="page-frame" aria-hidden="true"></div>
 </section>
 <section class="page profile" aria-label="Artist profile and music identity">
 ${image(profilePhoto)}<div class="page-shade" aria-hidden="true"></div>
 <div class="page-content">
-<div class="meta-strip">${meta('Stage name', artist.displayName)}${meta('Real name', artist.realName)}${meta('Genre', 'Afrobeats')}${meta('Base', artist.originLine)}${meta('Years active', artist.yearsActive)}</div>
+<div class="meta-strip">${meta('Stage name', artist.displayName)}${meta('Real name', artist.realName)}${meta('Genre', 'Afrobeats')}${meta('Origin', artist.originLine)}${meta('Base', artist.baseLine)}${meta('Years active', artist.yearsActive)}</div>
 <div class="profile-copy"><p class="section-kicker">01 · Artist profile</p><h2 class="section-title">Biography</h2><div class="bio"><p>${esc(artist.shortBio)}</p>${artist.longBio.map((paragraph) => `<p>${esc(paragraph)}</p>`).join('')}</div>
 <h2 class="section-title" style="margin-top:4mm">Music identity</h2><div class="identity-grid"><div class="identity-block"><h3>Sound</h3><div class="pills">${artist.genres.map((item) => `<span class="pill">${esc(item)}</span>`).join('')}</div></div><div class="identity-block"><h3>Themes</h3><div class="pills">${artist.themes.map((item) => `<span class="pill">${esc(item)}</span>`).join('')}</div></div></div>
 <div class="vision"><span class="section-kicker">Artistic vision</span><p>${esc(artist.vision)}</p></div></div>
@@ -156,7 +156,7 @@ ${image(eventsPhoto)}<div class="page-shade" aria-hidden="true"></div>
 </section>
 <section class="page back" aria-label="Back cover and artist summary">
 ${image(brandPhoto)}<div class="page-shade" aria-hidden="true"></div>
-<div class="page-content"><p class="section-kicker">Artist-owned identity · Lagos State, Nigeria</p><h1 class="back-title">Brand positioning</h1><p class="back-summary">${esc(artist.shortBio)}</p><p class="back-vision">${esc(artist.vision)}</p>
+<div class="page-content"><p class="section-kicker">Artist-owned identity · Based in Lagos State, Nigeria</p><h1 class="back-title">Brand positioning</h1><p class="back-summary">${esc(artist.shortBio)}</p><p class="back-vision">${esc(artist.vision)}</p>
 <div class="back-stat-row"><div class="back-stat"><b>${soloReleases.length}</b><span>Solo releases</span></div><div class="back-stat"><b>${collaborations.length}</b><span>Collaborations</span></div><div class="back-stat"><b>${videos.length}</b><span>Video titles</span></div><div class="back-stat"><b>${career.length}</b><span>Career entries</span></div></div>
 <div class="back-wordmark">${esc(artist.displayName)}</div><div class="folio" style="margin-top:2mm">${esc(artist.genreLine)} · 05 / 05</div></div>
 </section>

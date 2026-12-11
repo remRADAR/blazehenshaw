@@ -29,6 +29,8 @@ test('source-backed catalogue and archive collections contain the checked record
 });
 
 test('artist profile includes linked destinations and active source-backed highlights', () => {
+  assert.equal(artist.originLine, 'Calabar, Cross River State, Nigeria');
+  assert.equal(artist.baseLine, 'Lagos State, Nigeria');
   const profileIds = new Set(artist.profileLinks.map((profile) => profile.id));
   for (const id of ['instagram', 'threads', 'tiktok', 'youtube', 'spotify', 'appleMusic', 'shazam', 'audiomack', 'onerpm']) {
     assert.ok(profileIds.has(id), `missing profile: ${id}`);
@@ -48,8 +50,13 @@ test('career timeline entries use fields supported by the artist profile rendere
 
 test('open questions identify unresolved identity, credit, profile, and contact details', () => {
   const openIds = new Set(openQuestions.map((question) => question.id));
-  for (const id of ['origin-conflict', 'career-start-conflict', 'release-credit-conflicts', 'profile-ownership', 'contacts']) {
+  for (const id of ['career-start-conflict', 'release-credit-conflicts', 'profile-ownership', 'contacts']) {
     assert.ok(openIds.has(id), `missing open question: ${id}`);
   }
+  assert.equal(openIds.has('origin-conflict'), false);
   assert.equal(openIds.has('assets'), false);
+  const timeline = openQuestions.find((question) => question.id === 'career-start-conflict');
+  for (const year of ['2019', '2021', '2022']) {
+    assert.ok(timeline.detail.includes(year), `career timeline should include ${year}`);
+  }
 });

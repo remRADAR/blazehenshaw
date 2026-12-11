@@ -10,7 +10,7 @@ export const press = [
     url: 'https://topchartsafrica.com/blazehenshaw/',
     verified: true,
     summary: 'An interview about Henshaw’s path into music, his “Afro Folklore” description and the SYLOM EP. The page names Edem-Ita Richard Henshaw as Blazehenshaw.',
-    verificationNote: 'The article shows no byline or publication date. Its closing line says the EP would be out “tomorrow, 27th of September 2024”; that line does not establish the article date. Its Calabar origin claim conflicts with the supplied EPK’s Lagos State wording.',
+    verificationNote: 'The article shows no byline or publication date. Its closing line says the EP would be out “tomorrow, 27th of September 2024”; that line does not establish the article date. The interview says he is originally from Calabar, Cross River State; the EPK labels Lagos State as his base.',
   },
 ];
 

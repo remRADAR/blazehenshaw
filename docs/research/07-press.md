@@ -8,7 +8,7 @@
 
 The introduction names “Edem-Ita Richard Henshaw” as popularly known as “Blazehenshaw.” The supplied EPK-derived artist record lists “HENSHAW EDEM-ITA RICHARD”; the name components match despite ordering differences. The interview’s answers also refer to the artist’s “SYLOM” first body of work and describe “Afro Folklore,” corresponding to the supplied EPK-derived release and genre context. The interview itself is the direct evidence; the EPK is comparison context only.
 
-The page reports a Calabar, Cross River State origin, while the EPK-derived artist record says Lagos State. Record this as a source conflict, not as resolved biography. The page contains a promotional closing urging readers to stream the EP, so the interview is editorial-style coverage with promotional content. It is not a third-party aggregator, but the source alone does not establish the outlet’s independence.
+The EPK labels Lagos State as the artist’s base. The interview says he is originally from Calabar, Cross River State. These statements describe different facts, so the portfolio records them separately rather than as a location conflict. The page contains a promotional closing urging readers to stream the EP, so the interview is editorial-style coverage with promotional content. It is not a third-party aggregator, but the source alone does not establish the outlet’s independence.
 
 ## Assessment
 

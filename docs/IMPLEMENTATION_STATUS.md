@@ -1,6 +1,6 @@
 # BLAZEHENSHAW implementation status
 
-Updated 11 December 2026. Repository: [remRADAR/blazehenshaw](https://github.com/remRADAR/blazehenshaw). The implementation branch is `work/asset-intake-and-audit`. No pull request was merged, no production deployment was made, and no production configuration was changed.
+Updated 11 December 2026. Repository: [remRADAR/blazehenshaw](https://github.com/remRADAR/blazehenshaw). Current branch: `main`. No production deployment was made, and no production configuration was changed.
 
 ## Architecture and implementation
 
@@ -16,7 +16,7 @@ The ZIP intake command is `npm run assets:prepare -- /path/to/drive-export.zip`.
 
 ## Artist identity and content
 
-The accepted EPK remains the primary artist-supplied identity source. The reconciliation report and seven source notes are in `docs/artist-source-reconciliation.md` and `docs/research/`. A Spotify profile candidate matches several EPK-listed releases, but artist or management ownership confirmation is still required. The EPK states Lagos State as the origin; a Top Charts Africa interview states Calabar. This conflict remains unresolved, and the website content was not silently changed to choose between them.
+The accepted EPK remains the primary artist-supplied identity source. The reconciliation report and seven source notes are in `docs/artist-source-reconciliation.md` and `docs/research/`. A Spotify profile candidate matches several EPK-listed releases, but artist or management ownership confirmation is still required. The EPK identifies Lagos State as the artist’s base; the interview identifies Calabar, Cross River State as his origin. The profile now labels these separately. Career dates remain unresolved: the interview says professional music-making began in 2019, while the EPK lists years active from 2021, a 2019 release, and a recording-career launch in 2022.
 
 The timeline renderer now uses the fields present in the structured career data. The dashboard presents local edits as drafts, not saved production content. Its readiness panel currently reports 3/7 checks complete. Authentication, role-based access, persistent storage, audit history, and production content publishing are not implemented.
 
@@ -33,7 +33,7 @@ The timeline renderer now uses the fields present in the structured career data.
 
 ## Verification evidence
 
-`npm run check` passed: 9 tests passed, 0 failed, and the Vite production build completed. `node scripts/guardian-check.mjs` passed with the new design-governance checks. `git diff --check` passed.
+`npm test` passed: 10 tests passed, 0 failed. `npm run build` completed with the recorded Vite chunk-size warning. The standalone EPK was regenerated, and `git diff --check` passed.
 
 `npm run check:motion` passed 46/46 browser checks, including reduced-motion behavior. `npm run check:responsive` passed six website routes across eight viewport sizes plus a reduced-motion pass, with 0 errors and 0 warnings. The check wrote its report and screenshots under `docs/visual-parity/blazehenshaw/`. The fixed-A4 EPK is checked separately from mobile website layouts.
 
@@ -57,7 +57,7 @@ The workspace also contains `docs/skills.md` and a generated `skills/` Google Wo
 ## Remaining work and blockers
 
 1. Provide a ZIP export of the Drive folder or authenticated Drive access that can recursively enumerate and download it. Then inspect, classify, map, deduplicate, and approve assets individually before import. Until then, the project has no verified Drive media inventory.
-2. Confirm the official Spotify artist URL and resolve the Lagos State/Calabar conflict with the artist or management. Confirm official social/video links and professional contacts before publishing them.
+2. Confirm the official Spotify artist URL and ask the artist or management what the 2019, 2021, and 2022 career markers describe. Confirm official social/video links and professional contacts before publishing them.
 3. Select and implement a backend, identity provider, roles, secure persistence, consent controls, audit history, and export/deletion workflows before presenting the dashboard or audience network as production infrastructure.
 4. Implement and test catalogue synchronization and release-highlight lifecycle only after the official artist identity and suitable hosting/data architecture are confirmed.
 5. Continue selector-level token consolidation and remove remaining inline Dashboard styling; extend Guardian coverage as new components and future backend/catalogue paths are approved, review dependency advisories, and run the independent Mistral Vibe audit.

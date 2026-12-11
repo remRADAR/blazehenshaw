@@ -134,7 +134,7 @@ export const sources = [
     url: 'https://topchartsafrica.com/blazehenshaw/',
     reachable: true,
     status: 'Verified interview',
-    notes: 'Article names Edem-Ita Richard Henshaw and discusses SYLOM. It has no visible byline or publication date and conflicts with the EPK on origin.',
+    notes: 'Interview names Edem-Ita Richard Henshaw, says he is originally from Calabar, and quotes a 2019 professional music-making start. EPK calls Lagos his base, so the locations are distinct rather than conflicting. No visible byline or publication date.',
   },
   {
     id: 'dreams-freestyle-release',

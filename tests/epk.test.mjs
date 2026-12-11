@@ -30,5 +30,10 @@ test('standalone EPK follows the source design and remains printable and offline
   assert.match(html, /Awards/);
   assert.match(html, /Brand positioning/);
   assert.match(html, /Knocking/);
+  assert.match(html, /From Calabar, Cross River State, Nigeria/);
+  assert.match(html, /Based in Lagos State, Nigeria/);
+  assert.match(html, /Origin/);
+  assert.match(html, /Base/);
+  assert.doesNotMatch(html, /\b(?:undefined|null)\b/);
   assert.doesNotMatch(html, /Professional contacts|Official destinations|Drive media audit/);
 });

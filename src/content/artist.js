@@ -5,7 +5,8 @@ export const artist = {
   realName: 'HENSHAW EDEM-ITA RICHARD',
   monogram: 'BH',
   roleLine: 'Nigerian Afrobeats and pop recording artist',
-  originLine: 'Lagos State, Nigeria',
+  originLine: 'Calabar, Cross River State, Nigeria',
+  baseLine: 'Lagos State, Nigeria',
   genreLine: 'Afrobeats · Afro-pop · Contemporary pop',
   label: 'Independent artist (EPK; current label status unconfirmed)',
   yearsActive: '2021 – present',
@@ -51,8 +52,7 @@ export const career = [
 ];
 
 export const openQuestions = [
-  { id: 'origin-conflict', question: 'Origin wording', detail: 'The supplied EPK says Lagos State. The Top Charts Africa interview says Calabar, Cross River State. The portfolio keeps the EPK wording and records both claims in the source notes.' },
-  { id: 'career-start-conflict', question: 'Professional start year', detail: 'The EPK says active since 2021. The 2024 interview says professional music-making began in 2019.' },
+  { id: 'career-start-conflict', question: 'Career timeline wording', detail: 'The EPK says years active since 2021, lists Rejected Stone in 2019, and says its recording career launched in 2022. The interview quotes a professional music-making start in 2019. These markers need an artist-approved distinction.' },
   { id: 'label-status', question: 'Current label status', detail: 'The EPK describes an independent artist. A Norté Music post announced Blazehenshaw as a new addition in 2024; a current relationship is not stated.' },
   { id: 'release-credit-conflicts', question: 'Release title and date conflicts', detail: 'The EPK and music platforms differ on the Rejected Stone year and the 2025 Love Song Cover versus the 2022 Love Song single. The catalogue preserves both source records and notes.' },
   { id: 'profile-ownership', question: 'Unconfirmed profile ownership', detail: 'Audiomack is included as a candidate profile because its name and SYLOM listing match. The account’s owner has not been independently established.' },
