@@ -8,6 +8,7 @@ import { SEO } from './components/SEO.jsx';
 
 const Home = lazy(() => import('./pages/Home.jsx'));
 const Catalog = lazy(() => import('./pages/Catalog.jsx'));
+const Latest = lazy(() => import('./pages/Latest.jsx'));
 const ReleaseDetail = lazy(() => import('./pages/ReleaseDetail.jsx'));
 const Press = lazy(() => import('./pages/Press.jsx'));
 const Media = lazy(() => import('./pages/Media.jsx'));
@@ -77,6 +78,7 @@ export default function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/catalog" element={<Catalog />} />
+            <Route path="/latest" element={<Latest />} />
             <Route path="/catalog/:id" element={<ReleaseDetail />} />
             <Route path="/press" element={<Press />} />
             <Route path="/media" element={<Media />} />

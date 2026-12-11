@@ -3,6 +3,7 @@ import { artist, openQuestions } from '../content/artist.js';
 import { soloReleases, collaborations } from '../content/releases.js';
 import { photography, videos } from '../content/media.js';
 import assetManifest from '../../docs/asset-manifest.json';
+import { emptyUpcomingRelease, getReleaseWorkflowData, validateReleaseDraft } from '../content/releaseWorkflow.js';
 
 const checks = [
   ['Identity', () => Boolean(artist.displayName && artist.shortBio)],
@@ -16,7 +17,11 @@ const checks = [
 
 export default function Dashboard() {
   const [draftNote, setDraftNote] = useState('');
+  const [releaseDraft, setReleaseDraft] = useState(emptyUpcomingRelease);
   const completed = useMemo(() => checks.filter(([, check]) => check()).length, []);
+  const releaseErrors = validateReleaseDraft(releaseDraft);
+  const workflow = getReleaseWorkflowData(releaseDraft);
+  const updateRelease = (field) => (event) => setReleaseDraft((current) => ({ ...current, [field]: event.target.value }));
   return (
     <main id="main" className="wrap page-head" style={{ paddingBottom: '6rem' }}>
       <p className="eyebrow">Artist workspace</p>
@@ -45,6 +50,31 @@ export default function Dashboard() {
         <div className="section-head"><div><p className="eyebrow">Biography draft</p><h2 className="h2" id="draft-heading">Working note</h2></div></div>
         <label className="visually-hidden" htmlFor="draft-note">Working note</label>
         <textarea id="draft-note" value={draftNote} onChange={(event) => setDraftNote(event.target.value)} rows="6" placeholder="Add an internal draft note. It remains local until persistence is implemented." style={{ width: '100%', padding: '1rem', color: 'inherit', background: 'var(--ink-panel)', border: '1px solid var(--ink-line-strong)', font: 'inherit' }} />
+      </section>
+      <section className="section" style={{ paddingInline: 0 }} aria-labelledby="release-draft-heading">
+        <div className="section-head">
+          <div><p className="eyebrow">Release workflow</p><h2 className="h2" id="release-draft-heading">Stage the next drop</h2></div>
+          <span className="badge">Local draft only</span>
+        </div>
+        <div className="release-builder">
+          <div className="release-builder__fields">
+            <label>Release title<input value={releaseDraft.title} onChange={updateRelease('title')} placeholder="Next release title" /></label>
+            <label>Release date<input type="date" value={releaseDraft.releaseDate} onChange={updateRelease('releaseDate')} /></label>
+            <label className="release-builder__wide">Release writing<textarea value={releaseDraft.writing} onChange={updateRelease('writing')} rows="4" placeholder="Short release writing for the latest panel." /></label>
+            <label className="release-builder__wide">Pre-save URL<input type="url" value={releaseDraft.preSaveUrl} onChange={updateRelease('preSaveUrl')} placeholder="https://…" /></label>
+            <label>Spotify URL<input type="url" value={releaseDraft.spotifyUrl} onChange={updateRelease('spotifyUrl')} placeholder="https://open.spotify.com/…" /></label>
+            <label>Apple Music URL<input type="url" value={releaseDraft.appleMusicUrl} onChange={updateRelease('appleMusicUrl')} placeholder="https://music.apple.com/…" /></label>
+            <label className="release-builder__wide">YouTube URL<input type="url" value={releaseDraft.youtubeUrl} onChange={updateRelease('youtubeUrl')} placeholder="https://youtube.com/…" /></label>
+          </div>
+          <aside className="release-builder__preview" aria-live="polite">
+            <p className="eyebrow eyebrow--plain">Preview payload</p>
+            <h3>{releaseDraft.title || 'Untitled upcoming release'}</h3>
+            <p>{releaseDraft.writing || 'Add the writing that should appear beside the pre-save or stream action.'}</p>
+            <div className="release-builder__status">{workflow.upcoming.hasPreSave ? 'Pre-save attached' : 'No pre-save attached'} · {workflow.upcoming.links.length} stream links</div>
+            {Object.values(releaseErrors).map((error) => <small key={error}>{error}</small>)}
+          </aside>
+        </div>
+        <p className="disclosure"><strong>Persistence boundary</strong>Editing here prepares the release payload and link set in this browser. Authentication, storage, approvals, audit history, and permanent publishing still need to be connected before this becomes a production admin workflow.</p>
       </section>
       <section className="section" style={{ paddingInline: 0 }} aria-labelledby="actions-heading">
         <div className="section-head"><div><p className="eyebrow">Actions</p><h2 className="h2" id="actions-heading">Preview and export</h2></div></div>

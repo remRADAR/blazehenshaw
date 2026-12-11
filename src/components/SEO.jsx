@@ -17,6 +17,11 @@ const pageMeta = {
     description: `Explore the official catalogue of ${artist.displayName}.`,
     type: 'website',
   },
+  '/latest': {
+    title: `Latest Release — ${artist.displayName}`,
+    description: `Listen to the latest release from ${artist.displayName} and explore the full catalogue.`,
+    type: 'website',
+  },
   '/press': {
     title: `Press & Features — ${artist.displayName}`,
     description: `Verified public profiles and coverage of ${artist.displayName}.`,

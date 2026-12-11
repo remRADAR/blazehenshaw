@@ -87,6 +87,7 @@ export default function Home() {
   const crossRef = useRef(null);
   const glowRef = useRef(null);
   const ruleRef = useRef(null);
+  const latestRef = useRef(null);
   const nameRef = useRef(null);
   const navigateRef = useRef(navigate);
   navigateRef.current = navigate;
@@ -444,6 +445,13 @@ export default function Home() {
         ruleRef.current.style.top = '50%';
       }
 
+      if (latestRef.current) {
+        const latestA = span(pp, 0.58, 0.74) * (1 - span(pp, 0.9, 1));
+        latestRef.current.style.opacity = String(latestA);
+        latestRef.current.style.transform = `translate3d(0,${(1 - latestA) * 18}px,0)`;
+        latestRef.current.style.pointerEvents = latestA > 0.05 ? 'auto' : 'none';
+      }
+
       const pr = span(pp, RIB_A, RIB_B);
       const head = mix(0, PATH_L + cards.length * STEP, pr);
       for (const c of cards) {
@@ -662,6 +670,12 @@ export default function Home() {
           </div>
           <div id="rule" ref={ruleRef} />
 
+          <Link className="home-latest" ref={latestRef} to="/latest" aria-label={`Open latest release: ${featured.title}`}>
+            <span className="home-latest__meta">Latest release · {featured.kind} · {featured.year}</span>
+            <strong>{featured.title}</strong>
+            <span className="home-latest__action">Open release panel <ArrowIcon width="13" height="13" /></span>
+          </Link>
+
           <canvas id="gl" ref={canvasRef} data-testid="ribbon-canvas" />
 
           <div
@@ -692,7 +706,7 @@ export default function Home() {
             ))}
           </div>
 
-          <Link id="hint" ref={hintRef} to={`/catalog/${featured.id}`}>
+          <Link id="hint" ref={hintRef} to="/latest">
             <span>{featured.title.toUpperCase()} EP</span>
             <ArrowIcon width="13" height="13" />
           </Link>

@@ -6,6 +6,7 @@ import { press } from '../src/content/press.js';
 import { photography, videos } from '../src/content/media.js';
 import { sources } from '../src/content/sources.js';
 import { currentHighlights } from '../src/content/highlights.js';
+import { allReleases, latestRelease, releaseLinksFromDraft, validateReleaseDraft } from '../src/lib/catalog.js';
 
 test('artist identity is BLAZEHENSHAW and contains no copied reference facts', () => {
   assert.equal(artist.displayName, 'BLAZEHENSHAW');
@@ -59,4 +60,16 @@ test('open questions identify unresolved identity, credit, profile, and contact 
   for (const year of ['2019', '2021', '2022']) {
     assert.ok(timeline.detail.includes(year), `career timeline should include ${year}`);
   }
+});
+
+test('latest release stays artist-designated while catalogue context includes every release', () => {
+  assert.equal(latestRelease().id, 'dreams-freestyle');
+  assert.equal(allReleases.length, soloReleases.length + collaborations.length);
+});
+
+test('upcoming release drafts accept HTTPS stream links and validate required fields', () => {
+  const draft = { title: 'Next', spotifyUrl: 'https://open.spotify.com/album/example', youtubeUrl: 'http://unsafe.test' };
+  assert.deepEqual(releaseLinksFromDraft(draft), [{ platform: 'Spotify', url: draft.spotifyUrl }]);
+  assert.equal(validateReleaseDraft({}).title, 'Add a release title.');
+  assert.equal(validateReleaseDraft({ title: 'Next', preSaveUrl: 'http://unsafe.test' }).preSaveUrl, 'Pre-save links must use HTTPS.');
 });
