@@ -38,7 +38,7 @@ const html = `<!doctype html>
 <title>${esc(artist.displayName)} — Electronic Press Kit</title>
 <style>
 @font-face{font-family:Sofia;src:url(data:font/woff2;base64,${displayFont}) format('woff2');font-style:normal;font-weight:100 1000;font-display:swap}
-@page{size:A4;margin:0}
+@page{size:210mm 297mm;margin:0}
 :root{color-scheme:dark;--paper:#050505;--white:#f7f7f5;--muted:#d0d0ce;--line:rgba(255,255,255,.84);--accent:#f7f7f5;--display:Sofia,'Arial Narrow',Impact,sans-serif;--body:Arial,Helvetica,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;min-width:0;background:#171717;color:var(--white);font-family:var(--body);font-size:10pt;line-height:1.42;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -117,7 +117,7 @@ html,body{margin:0;min-width:0;background:#171717;color:var(--white);font-family
 .back-wordmark{margin-top:7mm;font:900 17pt/.9 var(--display);letter-spacing:.12em;text-transform:uppercase;color:transparent;-webkit-text-stroke:.3mm var(--white)}
 .folio{font-size:7pt;letter-spacing:.14em;text-transform:uppercase}
 @media screen{body{padding:1px 0 12mm}.page{box-shadow:0 12px 48px rgba(0,0,0,.55);outline:1px solid rgba(255,255,255,.13)}}
-@media print{html,body{width:210mm;background:#000}.page{margin:0;box-shadow:none;outline:0}.page:last-child{break-after:auto}.page-image{print-color-adjust:exact;-webkit-print-color-adjust:exact}.page-shade{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media print{html,body{width:210mm;height:auto;background:#000}.page{width:210mm;height:297mm;min-height:297mm;margin:0;box-shadow:none;outline:0}.page:last-child{break-after:auto}.page-image{print-color-adjust:exact;-webkit-print-color-adjust:exact}.page-shade{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
