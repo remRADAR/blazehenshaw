@@ -8,6 +8,7 @@ import { Verified } from '../components/ReleaseRow.jsx';
 import { ChevronIcon, DownloadIcon, ExternalIcon, PlatformIcon } from '../components/Icons.jsx';
 import { SocialCards } from '../components/SocialCards.jsx';
 import { art } from '../lib/artwork.js';
+import { currentHighlights } from '../content/highlights.js';
 
 const EPK_PATH = '/downloads/blazehenshaw-epk.html';
 const careerTypeLabel = { headline: 'Headline event', performing: 'Performance', award: 'Award' };
@@ -176,6 +177,43 @@ export default function Artist() {
                   <p className="timeline__body">
                     {[item.date, item.location, item.presentedBy].filter(Boolean).join(' · ') || 'Listed in the supplied artist EPK.'}
                   </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="highlights-heading">
+        <div className="wrap">
+          <div className="section-head" data-reveal>
+            <div className="section-head__title">
+              <p className="eyebrow">Current activity</p>
+              <h2 className="h2" id="highlights-heading">Recent releases &amp; appearances</h2>
+            </div>
+            <p className="micro">Dated platform credits and published performance information</p>
+          </div>
+
+          <div className="dash-press-cards" data-reveal data-reveal-delay="1">
+            {currentHighlights.map((highlight) => (
+              <article className="dash-press-card" key={highlight.id}>
+                <div className="dash-press-card__top">
+                  <span className="eyebrow eyebrow--plain">{highlight.kind} · {highlight.dateLabel}</span>
+                </div>
+                <strong>{highlight.title}</strong>
+                <p>{highlight.summary}</p>
+                <div className="epk-download__actions">
+                  {highlight.links.map((link) => (
+                    <a
+                      className="btn btn--ghost btn--sm"
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      key={`${highlight.id}-${link.url}`}
+                    >
+                      {link.label} <ExternalIcon />
+                    </a>
+                  ))}
                 </div>
               </article>
             ))}

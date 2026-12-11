@@ -109,7 +109,7 @@ export default function Press() {
         <div className="wrap">
           <WidgetFrame
             kicker="05 · Editorial"
-            title="Verified Interviews & Profiles"
+            title="Verified artist coverage"
             panelKey="press-frame"
             actions={(
               <Link className="btn btn--sm" to="/artist">
@@ -140,7 +140,7 @@ export default function Press() {
                 <div className="wf-panel__head">
                   <p className="eyebrow eyebrow--plain">Selected coverage</p>
                   <p className="dash-focus-summary">
-                    Media features and profiles published in their original wording, newest first.
+                    The directly verified interview is shown with its original headline and source caveats.
                   </p>
                 </div>
 

@@ -1,4 +1,4 @@
-/** Source-backed BLAZEHENSHAW artist record. Claims are traceable to the supplied EPK. */
+/** Source-backed BLAZEHENSHAW artist record. Claims remain traceable to the EPK or public profile sources. */
 export const artist = {
   id: 'blazehenshaw',
   displayName: 'BLAZEHENSHAW',
@@ -7,7 +7,7 @@ export const artist = {
   roleLine: 'Nigerian Afrobeats and pop recording artist',
   originLine: 'Lagos State, Nigeria',
   genreLine: 'Afrobeats · Afro-pop · Contemporary pop',
-  label: 'Independent artist',
+  label: 'Independent artist (EPK; current label status unconfirmed)',
   yearsActive: '2021 – present',
   shortBio: 'BLAZEHENSHAW is a Nigerian Afrobeats and pop recording artist whose music bridges contemporary African sounds with traditional folklore influences.',
   longBio: [
@@ -18,8 +18,28 @@ export const artist = {
   genres: ['Afrobeats', 'Afro-pop', 'Contemporary pop', 'Traditional folklore fusion'],
   themes: ['Love', 'Celebration', 'Lifestyle', 'Motivation', 'African culture', 'Personal experiences'],
   vision: 'To take African storytelling beyond borders by blending traditional folklore with modern Afrobeats production, creating timeless records that entertain, inspire, and connect people worldwide.',
-  links: {},
-  profileLinks: [],
+  links: {
+    youtube: 'https://www.youtube.com/@blazehenshaw4647',
+    instagram: 'https://www.instagram.com/blazehenshaw/',
+    threads: 'https://www.threads.com/@blazehenshaw',
+    tiktok: 'https://www.tiktok.com/@blazehenshaw01',
+    spotify: 'https://open.spotify.com/artist/1Hkmp9Aa260HdZUw8M6Nym',
+    appleMusic: 'https://music.apple.com/ng/artist/blazehenshaw/1603619115',
+    audiomack: 'https://audiomack.com/blazehenshaw',
+    shazam: 'https://www.shazam.com/artist/blazehenshaw/1603619115',
+    onerpm: 'https://onerpm.link/160109442594',
+  },
+  profileLinks: [
+    { id: 'spotify', label: 'Spotify', handle: 'Blazehenshaw', url: 'https://open.spotify.com/artist/1Hkmp9Aa260HdZUw8M6Nym', role: 'Artist profile · matching catalogue' },
+    { id: 'appleMusic', label: 'Apple Music', handle: 'Blazehenshaw', url: 'https://music.apple.com/ng/artist/blazehenshaw/1603619115', role: 'Artist profile · same artist ID as Shazam' },
+    { id: 'audiomack', label: 'Audiomack', handle: 'blazehenshaw', url: 'https://audiomack.com/blazehenshaw', role: 'Candidate music profile · SYLOM title match' },
+    { id: 'shazam', label: 'Shazam', handle: 'Blazehenshaw', url: 'https://www.shazam.com/artist/blazehenshaw/1603619115', role: 'Artist discovery page · Apple-linked ID' },
+    { id: 'youtube', label: 'YouTube', handle: '@blazehenshaw4647', url: 'https://www.youtube.com/@blazehenshaw4647', role: 'Official channel · designated by the artist’s representative' },
+    { id: 'instagram', label: 'Instagram', handle: '@blazehenshaw', url: 'https://www.instagram.com/blazehenshaw/', role: 'Artist social profile · links to ONErpm release page' },
+    { id: 'threads', label: 'Threads', handle: '@blazehenshaw', url: 'https://www.threads.com/@blazehenshaw', role: 'Artist social profile · links to Hype.co' },
+    { id: 'tiktok', label: 'TikTok', handle: '@blazehenshaw01', url: 'https://www.tiktok.com/@blazehenshaw01', role: 'Artist social profile' },
+    { id: 'onerpm', label: 'ONErpm Smartlink', handle: 'Dreams {Freestyle}', url: 'https://onerpm.link/160109442594', role: 'Artist-linked listening hub · linked from Instagram bio' },
+  ],
   contact: { booking: null, press: null, management: null, note: 'Booking, press and management contacts were not included in the supplied EPK.' },
 };
 
@@ -31,10 +51,12 @@ export const career = [
 ];
 
 export const openQuestions = [
-  { id: 'catalogue', question: 'Official catalogue destinations', detail: 'Supply verified streaming URLs and final release credits for the EPK-listed catalogue.' },
-  { id: 'contacts', question: 'Professional contacts', detail: 'Supply approved booking, press and management details.' },
-  { id: 'destinations', question: 'Official destinations', detail: 'Supply verified streaming, social and video URLs.' },
-  { id: 'assets', question: 'Drive media audit', detail: 'The supplied EPK provides approved source imagery; the original Drive folder still requires authenticated enumeration for complete asset provenance.' },
+  { id: 'origin-conflict', question: 'Origin wording', detail: 'The supplied EPK says Lagos State. The Top Charts Africa interview says Calabar, Cross River State. The portfolio keeps the EPK wording and records both claims in the source notes.' },
+  { id: 'career-start-conflict', question: 'Professional start year', detail: 'The EPK says active since 2021. The 2024 interview says professional music-making began in 2019.' },
+  { id: 'label-status', question: 'Current label status', detail: 'The EPK describes an independent artist. A Norté Music post announced Blazehenshaw as a new addition in 2024; a current relationship is not stated.' },
+  { id: 'release-credit-conflicts', question: 'Release title and date conflicts', detail: 'The EPK and music platforms differ on the Rejected Stone year and the 2025 Love Song Cover versus the 2022 Love Song single. The catalogue preserves both source records and notes.' },
+  { id: 'profile-ownership', question: 'Unconfirmed profile ownership', detail: 'Audiomack is included as a candidate profile because its name and SYLOM listing match. The account’s owner has not been independently established.' },
+  { id: 'contacts', question: 'Professional contacts', detail: 'The supplied EPK does not include booking, press or management contact details.' },
 ];
 
 export default artist;

@@ -5,9 +5,13 @@ import { existsSync } from 'node:fs';
 
 test('the 3D ribbon preserves eight accessible portfolio cards with local approved-safe assets', () => {
   assert.equal(RIBBON_CARDS.length, 8);
+  assert.equal(new Set(RIBBON_CARDS.map((card) => card.src)).size, 8);
+  assert.ok(RIBBON_CARDS.slice(0, 7).every((card) => card.src.startsWith('/media/drive/')));
+  assert.equal(RIBBON_CARDS[7].src, '/media/drive/blazehenshaw-front.webp');
   for (const card of RIBBON_CARDS) {
     assert.ok(card.to.startsWith('/'));
     assert.equal(existsSync(`public${card.src}`), true);
+    assert.notEqual(card.src, '/media/placeholder-art.svg');
   }
 });
 

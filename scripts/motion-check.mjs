@@ -20,7 +20,7 @@ function check(name, ok, detail = '') {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? ` — ${detail}` : ''}`);
 }
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
 
 async function open(path, opts = {}) {
   const ctx = await browser.newContext({
@@ -29,7 +29,10 @@ async function open(path, opts = {}) {
   });
   const page = await ctx.newPage();
   const errors = [];
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('console', (m) => {
+    const location = m.location().url ?? '';
+    if (m.type() === 'error' && !/favicon\.ico/.test(`${m.text()} ${location}`)) errors.push(m.text());
+  });
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto(`${BASE}${path}`, { waitUntil: 'networkidle' });
   return { ctx, page, errors };

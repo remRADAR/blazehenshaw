@@ -184,6 +184,41 @@ export function PlatformIcon({ kind, ...props }) {
     );
   }
 
+  if (kind === 'threads') {
+    return (
+      <svg {...common}>
+        <path d="M17.7 8.7c-.6-3.1-2.5-4.8-5.7-4.8-4.3 0-7.1 3.2-7.1 8.1 0 4.9 2.7 8.1 7.1 8.1 3.4 0 5.7-1.9 5.7-4.8 0-2.6-1.7-4.1-4.1-4.1-2 0-3.3 1-3.3 2.6 0 1.3 1 2.1 2.3 2.1 2.5 0 4.3-2 4.3-5.1 0-3.5-2-5.8-5-5.8" />
+      </svg>
+    );
+  }
+
+  if (kind === 'tiktok') {
+    return (
+      <svg {...common}>
+        <path d="M14.2 4v10.2a3.6 3.6 0 1 1-3.1-3.6" />
+        <path d="M14.2 4c.5 2.7 2.2 4.4 5 4.7" />
+      </svg>
+    );
+  }
+
+  if (kind === 'shazam') {
+    return (
+      <svg {...common}>
+        <path d="m5 17 4.5-4.5a3.5 3.5 0 0 1 5 0l4.5 4.5" />
+        <path d="m5 7 4.5 4.5a3.5 3.5 0 0 0 5 0L19 7" />
+      </svg>
+    );
+  }
+
+  if (kind === 'onerpm') {
+    return (
+      <svg {...common}>
+        <path d="M3.5 14.5h2l1.8-5 2.4 8 2.6-10.5 2.4 9.5 2-4.2 1.8 2.2h2" />
+        <circle cx="12" cy="12" r="9" />
+      </svg>
+    );
+  }
+
   if (kind === 'instagram') {
     return (
       <svg {...common}>

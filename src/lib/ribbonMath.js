@@ -30,14 +30,14 @@ export const RIB_B = 0.63;
  * of the portfolio menu.
  */
 export const RIBBON_CARDS = [
-  { id: 'live-reel', indexLabel: '01', title: 'Live Stage Reel', section: 'Showreel', to: '/media', kind: 'image', src: '/media/placeholder-art.svg', focusY: 0.5 },
-  { id: 'catalogue', indexLabel: '02', title: 'Music Catalogue', section: 'Catalog', to: '/catalog', kind: 'image', src: '/media/placeholder-art.svg', focusY: 0.5 },
-  { id: 'artist-profile', indexLabel: '03', title: 'Biography & EPK', section: 'Artist', to: '/artist', kind: 'image', src: '/media/placeholder-art.svg', focusY: 0.5 },
-  { id: 'media-archive', indexLabel: '04', title: 'Media Archive', section: 'Media', to: '/media', kind: 'image', src: '/media/placeholder-art.svg', focusY: 0.5 },
-  { id: 'press-archive', indexLabel: '05', title: 'Press Archive', section: 'Press', to: '/press', kind: 'image', src: '/media/placeholder-art.svg', focusY: 0.5 },
-  { id: 'connect', indexLabel: '06', title: 'Contact & Destinations', section: 'Connect', to: '/artist#contact', kind: 'image', src: '/media/placeholder-art.svg', focusY: 0.5 },
-  { id: 'asset-registry', indexLabel: '07', title: 'Approved Media', section: 'Media', to: '/media', kind: 'image', src: '/media/placeholder-art.svg', focusY: 0.5 },
-  { id: 'dashboard', indexLabel: '08', title: 'Artist Dashboard', section: 'Artist', to: '/artist#dashboard', kind: 'image', src: '/media/placeholder-art.svg', focusY: 0.5 },
+  { id: 'live-reel', indexLabel: '01', title: 'Live Stage Reel', section: 'Showreel', to: '/media', kind: 'image', src: '/media/drive/PHOTO-2026-12-08-21-40-23.jpg', focusY: 0.5 },
+  { id: 'catalogue', indexLabel: '02', title: 'Music Catalogue', section: 'Catalog', to: '/catalog', kind: 'image', src: '/media/drive/PHOTO-2026-12-08-21-40-24-a.jpg', focusY: 0.32 },
+  { id: 'artist-profile', indexLabel: '03', title: 'Biography & EPK', section: 'Artist', to: '/artist', kind: 'image', src: '/media/drive/PHOTO-2026-12-08-21-40-24-b.jpg', focusY: 0.36 },
+  { id: 'media-archive', indexLabel: '04', title: 'Media Archive', section: 'Media', to: '/media', kind: 'image', src: '/media/drive/PHOTO-2026-12-08-21-40-24-c.jpg', focusY: 0.32 },
+  { id: 'press-archive', indexLabel: '05', title: 'Press Archive', section: 'Press', to: '/press', kind: 'image', src: '/media/drive/PHOTO-2026-12-08-21-40-26-a.jpg', focusY: 0.34 },
+  { id: 'connect', indexLabel: '06', title: 'Contact & Destinations', section: 'Connect', to: '/artist#contact', kind: 'image', src: '/media/drive/PHOTO-2026-12-08-21-40-26-b.jpg', focusY: 0.34 },
+  { id: 'asset-registry', indexLabel: '07', title: 'Approved Media', section: 'Media', to: '/media', kind: 'image', src: '/media/drive/PHOTO-2026-12-08-21-40-26-c.jpg', focusY: 0.32 },
+  { id: 'dashboard', indexLabel: '08', title: 'Artist Dashboard', section: 'Artist', to: '/artist#dashboard', kind: 'image', src: '/media/drive/blazehenshaw-front.webp', focusY: 0.36 },
 ];
 
 /**

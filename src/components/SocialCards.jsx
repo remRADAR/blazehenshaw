@@ -6,7 +6,11 @@ const CATEGORY_MAP = {
   audiomack: 'Streaming',
   youtube: 'Video',
   instagram: 'Visuals',
+  threads: 'Social',
+  tiktok: 'Video',
   facebook: 'Community',
+  shazam: 'Discovery',
+  onerpm: 'Listening hub',
 };
 
 /**

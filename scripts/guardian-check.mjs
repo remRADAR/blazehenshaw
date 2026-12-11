@@ -7,13 +7,14 @@ const manifest = JSON.parse(readFileSync('docs/asset-manifest.json', 'utf8'));
 if (!['blocked', 'ready'].includes(manifest.source.accessStatus)) fail('asset manifest has an invalid access status');
 if (!existsSync('public/media/placeholder-art.svg')) fail('pending placeholder is missing');
 const manifestPaths = new Set();
+const registeredMedia = new Set(['placeholder-art.svg']);
 for (const asset of manifest.assets) {
   const key = `${asset.originalFolder}/${asset.originalFilename}`;
   if (manifestPaths.has(key)) fail(`duplicate asset manifest path: ${key}`);
   manifestPaths.add(key);
   if (!['approved', 'source-approved'].includes(asset.approvalStatus)) fail(`registered asset is not explicitly approved: ${key}`);
   if (!/^[a-f0-9]{64}$/.test(asset.checksum ?? '')) fail(`invalid SHA-256 checksum for ${key}`);
-  const path = join('public/media/epk', asset.originalFilename);
+  const path = asset.storedPath ?? join('public/media/epk', asset.originalFilename);
   if (!existsSync(path)) fail(`manifest asset file is missing: ${path}`);
   else {
     const data = readFileSync(path);
@@ -21,11 +22,8 @@ for (const asset of manifest.assets) {
     if (checksum !== asset.checksum) fail(`asset checksum mismatch: ${path}`);
     if (data.length !== asset.fileSizeBytes) fail(`asset byte size mismatch: ${path}`);
   }
+  if (path.startsWith('public/media/')) registeredMedia.add(path.slice('public/media/'.length));
 }
-const registeredMedia = new Set([
-  'placeholder-art.svg',
-  ...manifest.assets.map((asset) => asset.originalFilename),
-]);
 const mediaFiles = [];
 const walk = (dir, prefix = '') => {
   for (const entry of readdirSync(dir)) {
@@ -37,7 +35,7 @@ const walk = (dir, prefix = '') => {
 };
 walk('public/media');
 for (const file of mediaFiles) {
-  if (file.relative !== 'placeholder-art.svg' && !registeredMedia.has(file.basename)) {
+  if (!registeredMedia.has(file.relative)) {
     fail(`unregistered public media file: ${file.relative}`);
   }
 }

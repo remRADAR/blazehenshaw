@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { promoReel as configuredPromoReel, videos, channels, photography, mediaDisclosure } from '../content/media.js';
+import { videos, channels, photography, mediaDisclosure } from '../content/media.js';
 import { artist } from '../content/artist.js';
 import { buildYouTubeEmbedUrl, buildYouTubeThumbUrl } from '../lib/dashboard.js';
 import { useRevealOnMount } from '../components/Img.jsx';
@@ -7,7 +7,6 @@ import { PageTitle } from '../components/MotionKit.jsx';
 import { WidgetFrame } from '../components/WidgetFrame.jsx';
 import { ExternalIcon, PlayIcon } from '../components/Icons.jsx';
 
-const promoReel = configuredPromoReel ?? { id: 'pending-media', title: 'Visual archive pending', subtitle: 'Approved visuals pending media review', src: '/media/placeholder-art.svg', poster: '/media/placeholder-art.svg' };
 import { SocialCards } from '../components/SocialCards.jsx';
 
 function VideoPlayer({ video, poster = true }) {
@@ -64,7 +63,7 @@ function VideoPlayer({ video, poster = true }) {
 
 export default function Media() {
   const ref = useRevealOnMount();
-  const [selectedVisual, setSelectedVisual] = useState('reel');
+  const [selectedVisual, setSelectedVisual] = useState(videos[0]?.id ?? '');
   const [ytActive, setYtActive] = useState(false);
 
   const activeVideo = useMemo(
@@ -85,7 +84,7 @@ export default function Media() {
           <PageTitle accent=".">Media</PageTitle>
           <div className="page-head__stats" data-reveal data-reveal-delay="2">
             <div>
-              <p className="stat__n">{videos.length + (configuredPromoReel ? 1 : 0)}</p>
+              <p className="stat__n">{videos.length}</p>
               <p className="stat__l">Video works</p>
             </div>
             <div>
@@ -104,19 +103,10 @@ export default function Media() {
         <div className="wrap">
           <WidgetFrame
             kicker="01 · Visual World"
-            title={activeVideo ? activeVideo.title : promoReel.title}
+            title={activeVideo ? activeVideo.title : 'Video archive unavailable'}
             panelKey={selectedVisual}
             controls={(
               <div className="dash-tabs" role="tablist" aria-label="Featured visual selector">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={selectedVisual === 'reel'}
-                  className={`dash-tab${selectedVisual === 'reel' ? ' is-active' : ''}`}
-                  onClick={() => selectVisual('reel')}
-                >
-                  Stage Reel
-                </button>
                 {videos.map((v) => (
                   <button
                     key={v.id}
@@ -144,21 +134,7 @@ export default function Media() {
           >
             <div className="wf-split wf-split--stage">
               <div className="wf-stage-media">
-                {selectedVisual === 'reel' || !activeVideo ? (
-                  <div className="dash-visual-stage dash-visual-stage--fill">
-                    <video
-                      className="dash-video-el"
-                      src={promoReel.src}
-                      poster={promoReel.poster}
-                      controls
-                      muted
-                      loop
-                      playsInline
-                      preload="auto"
-                      onLoadedData={(e) => e.currentTarget.classList.add('is-loaded')}
-                    />
-                  </div>
-                ) : (
+                {activeVideo ? (
                   <div className="dash-visual-stage dash-visual-stage--fill">
                     {!activeVideo.videoId ? (
                       <img src="/media/epk/page-3.jpg" alt="Source-listed BLAZEHENSHAW visual archive" />
@@ -194,36 +170,29 @@ export default function Media() {
                       </button>
                     )}
                   </div>
+                ) : (
+                  <div className="dash-visual-stage dash-visual-stage--fill">
+                    <p className="disclosure">The official channel archive is temporarily unavailable.</p>
+                  </div>
                 )}
               </div>
 
               <div className="wf-panel">
                 <div className="wf-panel__head">
                   <p className="eyebrow eyebrow--plain">
-                    {activeVideo ? `${activeVideo.kind} · ${activeVideo.year}` : 'Promotional Reel · HD'}
+                    {activeVideo ? `${activeVideo.kind}${activeVideo.year ? ` · ${activeVideo.year}` : ''}` : 'Official YouTube archive'}
                   </p>
                   <h2 className="dash-focus-title wf-panel__heading" id="reel-heading">
-                    {activeVideo ? activeVideo.title : promoReel.title}
+                    {activeVideo ? activeVideo.title : 'Video archive unavailable'}
                   </h2>
                   <p className="dash-focus-summary">
                     {activeVideo
-                      ? `${activeVideo.subtitle}. Confirmed via ${activeVideo.confirmedBy}.`
-                      : `${promoReel.subtitle}. Approved stage and studio media will appear after review.`}
+                      ? `${activeVideo.subtitle ? `${activeVideo.subtitle}. ` : ''}Listed on the ${activeVideo.confirmedBy.toLowerCase()}.`
+                      : 'No public videos are currently listed.'}
                   </p>
                 </div>
 
                 <ol className="dash-tracks dash-tracks--spacious" aria-label="Official visual queue">
-                  <li className="dash-track">
-                    <span className="dash-track__num">00</span>
-                    <span className="dash-track__name">{promoReel.title}</span>
-                    <button
-                      type="button"
-                      className={`dash-track__play${selectedVisual === 'reel' ? ' is-active' : ''}`}
-                      onClick={() => selectVisual('reel')}
-                    >
-                      Reel
-                    </button>
-                  </li>
                   {videos.map((v, idx) => (
                     <li className="dash-track" key={v.id}>
                       <span className="dash-track__num">{String(idx + 1).padStart(2, '0')}</span>
