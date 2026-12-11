@@ -8,8 +8,10 @@
 @page{size:210mm 297mm;margin:0}
 :root{color-scheme:dark;--paper:#050505;--white:#f7f7f5;--muted:#d0d0ce;--line:rgba(255,255,255,.84);--accent:#f7f7f5;--display:Sofia,'Arial Narrow',Impact,sans-serif;--body:Arial,Helvetica,sans-serif}
 *{box-sizing:border-box}
+main{margin:0;padding:0}
 html,body{margin:0;min-width:0;background:#171717;color:var(--white);font-family:var(--body);font-size:10pt;line-height:1.42;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .page{position:relative;width:210mm;height:297mm;min-height:297mm;margin:12mm auto;overflow:hidden;background:var(--paper);break-after:page;page-break-after:always;isolation:isolate}
+.page,.page-content{break-inside:avoid;page-break-inside:avoid}
 .page:last-child{break-after:auto;page-break-after:auto}
 .page-image{position:absolute;z-index:-2;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
 .page-shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.93) 0%,rgba(0,0,0,.76) 46%,rgba(0,0,0,.38) 100%),linear-gradient(0deg,rgba(0,0,0,.72),transparent 55%)}
@@ -84,7 +86,7 @@ html,body{margin:0;min-width:0;background:#171717;color:var(--white);font-family
 .back-wordmark{margin-top:7mm;font:900 17pt/.9 var(--display);letter-spacing:.12em;text-transform:uppercase;color:transparent;-webkit-text-stroke:.3mm var(--white)}
 .folio{font-size:7pt;letter-spacing:.14em;text-transform:uppercase}
 @media screen{body{padding:1px 0 12mm}.page{box-shadow:0 12px 48px rgba(0,0,0,.55);outline:1px solid rgba(255,255,255,.13)}}
-@media print{html,body{width:210mm;height:auto;background:#000}.page{width:210mm;height:297mm;min-height:297mm;margin:0;box-shadow:none;outline:0}.page:last-child{break-after:auto}.page-image{print-color-adjust:exact;-webkit-print-color-adjust:exact}.page-shade{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media print{html,body{width:210mm;height:auto;margin:0;padding:0;background:#000}main{margin:0;padding:0}.page{width:210mm;height:297mm;min-height:297mm;margin:0;break-before:page;break-after:page;break-inside:avoid;page-break-before:always;page-break-after:always;page-break-inside:avoid;box-shadow:none;outline:0}.page:first-child{break-before:auto;page-break-before:auto}.page:last-child{break-after:auto;page-break-after:auto}.page-content{margin:0;break-inside:avoid;page-break-inside:avoid}.page h1,.page h2,.page h3{break-after:avoid;page-break-after:avoid}.page p,.page li{orphans:3;widows:3}.identity-block,.catalogue-item,.video-year,.timeline-item,.award-item,.stat-strip,.career-infographic,.back-stat-row{break-inside:avoid;page-break-inside:avoid}.page-image{print-color-adjust:exact;-webkit-print-color-adjust:exact}.page-shade{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
