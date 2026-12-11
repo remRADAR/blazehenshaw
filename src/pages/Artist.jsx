@@ -5,12 +5,12 @@ import { useRevealOnMount } from '../components/Img.jsx';
 import { PageTitle } from '../components/MotionKit.jsx';
 import { WidgetFrame } from '../components/WidgetFrame.jsx';
 import { Verified } from '../components/ReleaseRow.jsx';
-import { ChevronIcon, DownloadIcon, ExternalIcon, PlatformIcon } from '../components/Icons.jsx';
+import { ChevronIcon, ExternalIcon, PlatformIcon } from '../components/Icons.jsx';
 import { SocialCards } from '../components/SocialCards.jsx';
 import { art } from '../lib/artwork.js';
 import { currentHighlights } from '../content/highlights.js';
+import { EpkMenu } from '../components/EpkMenu.jsx';
 
-const EPK_PATH = '/downloads/blazehenshaw-epk.html';
 const careerTypeLabel = { headline: 'Headline event', performing: 'Performance', award: 'Award' };
 
 export default function Artist() {
@@ -49,9 +49,7 @@ export default function Artist() {
             actions={(
               <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                 <a className="btn btn--ghost btn--sm" href="/dashboard">Open dashboard</a>
-                <a className="btn btn--sm" href={EPK_PATH} download>
-                  Download standalone HTML EPK <DownloadIcon />
-                </a>
+                <EpkMenu compact />
               </div>
             )}
           >
@@ -131,9 +129,7 @@ export default function Artist() {
                   <a className="btn btn--ghost btn--sm" href="#contact">
                     Management &amp; Enquiries
                   </a>
-                  <a className="btn btn--ghost btn--sm" href={EPK_PATH} target="_blank" rel="noopener noreferrer">
-                    View standalone EPK <ExternalIcon />
-                  </a>
+                  <EpkMenu compact />
                 </div>
               </div>
             </div>
@@ -245,12 +241,7 @@ export default function Artist() {
               </p>
             </div>
             <div className="epk-download__actions">
-              <a className="btn" href={EPK_PATH} download>
-                Download standalone HTML EPK <DownloadIcon />
-              </a>
-              <a className="btn btn--ghost" href={EPK_PATH} target="_blank" rel="noopener noreferrer">
-                View in browser <ExternalIcon />
-              </a>
+              <EpkMenu />
             </div>
           </div>
 

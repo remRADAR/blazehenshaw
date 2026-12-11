@@ -9,8 +9,8 @@ test('asset registry verifies supplied media while leaving unsupplied release co
   for (const item of Object.values(art)) assert.equal(existsSync(`public${item.src}`), true);
   const manifest = JSON.parse(readFileSync('docs/asset-manifest.json', 'utf8'));
   assert.equal(manifest.source.accessStatus, 'ready');
-  assert.equal(manifest.assets.length, 18);
-  assert.equal(manifest.summary.approvedCount, 18);
+  assert.equal(manifest.assets.length, 19);
+  assert.equal(manifest.summary.approvedCount, 19);
   assert.equal(manifest.assets.filter((asset) => asset.importStatus === 'extracted-from-supplied-pdf').length, 5);
   assert.equal(manifest.sourceDocuments[0].status, 'accepted-source');
 });

@@ -3,8 +3,8 @@ import { useLocation } from 'react-router-dom';
 import { artist } from '../content/artist.js';
 import { site } from '../content/site.js';
 
-const OG_IMAGE = '/media/placeholder-art.svg';
-const OG_IMAGE_ALT = 'BLAZEHENSHAW portfolio media pending approval';
+const OG_IMAGE = '/media/featured/blazehenshaw-portfolio.jpg';
+const OG_IMAGE_ALT = 'BLAZEHENSHAW portrait in a black jacket with a red tie';
 
 const pageMeta = {
   '/': {
